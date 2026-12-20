@@ -11,25 +11,33 @@
 /* --- Значок-бейдж «Перевірено» (використовується і в картках) --- */
 .badge {
   display: inline-flex; align-items: center; gap: 4px; vertical-align: 2px;
-  padding: 2px 10px 2px 6px; border-radius: var(--r-pill);
+  padding: 2px 10px 2px 6px; border-radius: 8px;
   font-size: .875rem; font-weight: 600; line-height: 1.5; white-space: nowrap;
 }
 .badge svg { width: 16px; height: 16px; stroke-width: 2.6; }
-.badge--ok { background: var(--success-soft); color: var(--success); }
+.badge--ok { background: var(--c6); color: var(--ink-fix); }
 .badge--new { background: var(--accent-soft); color: var(--accent); }
 
-/* --- Значки (як .tile__icon у v3: спокійна підкладка, без відтінків) --- */
+/* --- Значки: кольорові плашки з темним значком (кольори сайту --c1…--c6) --- */
 .duo__icon, .check__icon {
-  display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 14px;
-  color: var(--text); background: var(--bg-tint);
+  display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 14px;
+  color: var(--ink-fix); background: var(--c3);
 }
+.duo__col:nth-child(2) .duo__icon { background: var(--c1); }
+.check:nth-child(2) .check__icon { background: var(--c2); }
+.check:nth-child(3) .check__icon { background: var(--c4); }
+.check:nth-child(4) .check__icon { background: var(--c6); }
 .duo__icon svg, .check__icon svg { width: 24px; height: 24px; }
 
 /* --- 7.1 Факти --- */
 .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s3); }
-.fact { display: flex; flex-direction: column; gap: 6px; padding: var(--s4); }
-.fact__num { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; }
-.fact span { color: var(--text-2); font-size: 1rem; }
+/* Факти — кольорові плашки, як плитки напрямків */
+.fact { display: flex; flex-direction: column; gap: 6px; padding: var(--s4); background: var(--c1); color: var(--ink-fix); box-shadow: none; }
+.fact:nth-child(2) { background: var(--c2); }
+.fact:nth-child(3) { background: var(--c3); }
+.fact:nth-child(4) { background: var(--c6); }
+.fact__num { font-family: var(--font-display); font-size: clamp(2.25rem, 4.4vw, 3.25rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1.05; }
+.fact span { font-size: 1rem; opacity: .85; }
 
 /* --- 7.2 Принцип роботи --- */
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
@@ -39,11 +47,11 @@
 .flow li { counter-increment: flow; position: relative; padding-left: 48px; color: var(--text-2); }
 .flow li::before {
   content: counter(flow); position: absolute; left: 0; top: 0;
-  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
-  background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: .9375rem;
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px;
+  background: var(--ink); color: var(--on-accent); font-family: var(--font-mono); font-weight: 700; font-size: .9375rem;
 }
 .flow li:not(:last-child)::after { /* тонка лінія між кроками */
-  content: ""; position: absolute; left: 15.5px; top: 38px; bottom: calc(-1 * var(--s3) + 6px); width: 1px; background: var(--accent-line);
+  content: ""; position: absolute; left: 15.5px; top: 38px; bottom: calc(-1 * var(--s3) + 6px); width: 1px; background: var(--line);
 }
 .flow strong { color: var(--text); }
 
@@ -53,13 +61,15 @@
 .free__title { font-size: 1.375rem; font-weight: 700; margin-bottom: var(--s3); }
 .ticks { display: grid; gap: var(--s2); }
 .ticks li { position: relative; padding-left: 36px; }
+/* Галочка без кружечка: намальована рамкою, колір тексту */
 .ticks li::before {
-  content: ""; position: absolute; left: 0; top: .1em; width: 24px; height: 24px; border-radius: 50%;
-  background: var(--success-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f8a4c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 16px no-repeat;
+  content: ""; position: absolute; left: 4px; top: .35em; width: 14px; height: 8px;
+  border-left: 2.6px solid currentColor; border-bottom: 2.6px solid currentColor; transform: rotate(-45deg);
 }
 .ticks--no li { color: var(--text-2); }
 .ticks--no li::before {
-  background: var(--danger-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d70015' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center / 14px no-repeat;
+  content: "×"; left: 2px; top: -.12em; width: auto; height: auto; border: 0; transform: none;
+  font-family: var(--font-mono); font-size: 1.5rem; font-weight: 700; color: var(--danger);
 }
 .free__note { margin-top: var(--s4); padding-top: var(--s3); border-top: 1px solid var(--hairline); font-size: 1rem; color: var(--text-2); }
 
@@ -80,8 +90,8 @@
 .trust-card { position: relative; margin: 0; padding: var(--s5) var(--s4) var(--s4); }
 .trust-card__tag {
   position: absolute; top: var(--s3); right: var(--s3);
-  padding: 2px 10px; border-radius: var(--r-pill); background: var(--bg-tint);
-  font-size: .8125rem; font-weight: 600; color: var(--text-2);
+  padding: 2px 10px; border-radius: 8px; background: var(--c2);
+  font-family: var(--font-mono); font-size: .8125rem; font-weight: 500; text-transform: uppercase; color: var(--ink-fix);
 }
 .trust-card__head { display: flex; align-items: center; gap: var(--s2); }
 .trust-card__head strong { display: block; font-size: 1.1875rem; margin-bottom: 2px; }
@@ -100,7 +110,7 @@
   flex: none; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%;
   background:
     radial-gradient(closest-side, var(--card-2) 78%, transparent 79%),
-    conic-gradient(var(--accent) calc(var(--v) * 1%), var(--line) 0);
+    conic-gradient(var(--c1) 0, var(--c2) calc(var(--v) * .5%), var(--c6) calc(var(--v) * 1%), var(--line) 0);
 }
 .ring span { font-family: var(--font-display); font-size: 1.625rem; font-weight: 800; letter-spacing: -0.03em; }
 
@@ -108,9 +118,13 @@
 .weights { display: grid; gap: var(--s3); }
 .weights li { --w: 0; display: grid; gap: 6px; }
 .weights__row { display: flex; justify-content: space-between; gap: var(--s2); font-weight: 600; }
-.weights__row b { color: var(--accent); white-space: nowrap; }
-.weights__bar { height: 8px; border-radius: var(--r-pill); background: var(--line); overflow: hidden; }
-.weights__bar::before { content: ""; display: block; height: 100%; width: calc(var(--w) / 35 * 100%); border-radius: inherit; background: var(--accent); }
+.weights__row b { font-family: var(--font-mono); white-space: nowrap; }
+.weights__bar { height: 10px; border-radius: var(--r-pill); background: var(--line); overflow: hidden; }
+.weights__bar::before { content: ""; display: block; height: 100%; width: calc(var(--w) / 35 * 100%); border-radius: inherit; background: var(--c3); }
+.weights li:nth-child(5n+2) .weights__bar::before { background: var(--c1); }
+.weights li:nth-child(5n+3) .weights__bar::before { background: var(--c2); }
+.weights li:nth-child(5n+4) .weights__bar::before { background: var(--c5); }
+.weights li:nth-child(5n+5) .weights__bar::before { background: var(--c6); }
 .weights small { color: var(--text-2); font-size: .9375rem; line-height: 1.45; }
 .trust-how__minus { margin-top: var(--s4); padding: var(--s3) var(--s4); border-radius: var(--r-inner); background: var(--danger-soft); font-size: 1rem; }
 .trust-how__minus strong { color: var(--danger); }
@@ -121,9 +135,13 @@
   --o: 25;
   display: flex; flex-direction: column; gap: 2px; padding: var(--s3) var(--s4);
   border-radius: var(--r-inner); background: var(--card); box-shadow: var(--shadow);
-  border-top: 4px solid color-mix(in srgb, var(--accent) calc(var(--o) * 1%), var(--line));
+  border-top: 6px solid var(--line);
 }
-.levels b { font-size: .9375rem; color: var(--text-2); }
+.levels li:nth-child(1) { border-top-color: var(--c1); }
+.levels li:nth-child(2) { border-top-color: var(--c2); }
+.levels li:nth-child(3) { border-top-color: var(--c3); }
+.levels li:nth-child(4) { border-top-color: var(--c6); }
+.levels b { font-family: var(--font-mono); font-size: .875rem; font-weight: 500; color: var(--text-2); }
 .levels span { font-weight: 700; font-size: 1.1875rem; }
 .levels small { color: var(--text-2); font-size: .9375rem; line-height: 1.45; }
 

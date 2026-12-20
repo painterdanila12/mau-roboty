@@ -6,10 +6,11 @@
   <title>Кабінет роботодавця — Маю роботу</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700;800&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <script src="js/theme.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/i18n-dict.js"></script>
+  <script src="js/i18n-top.js"></script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/cabinet.css">
 </head>
@@ -151,7 +152,7 @@
           <fieldset class="add card-inset" data-add-form hidden>
             <legend class="add__title">Нова вакансія</legend>
             <div class="form-grid form-grid--2">
-              <div class="field field--wide"><label for="vTitle">Посада</label><input id="vTitle" data-f="title" type="text" placeholder="Наприклад, касир"></div>
+              <div class="field field--wide"><label for="vTitle">Посада</label><input id="vTitle" data-f="title" data-professions autocomplete="off" type="text" placeholder="Наприклад, касир"></div>
               <div class="field"><label for="vFrom">Зарплата від, грн</label><input id="vFrom" data-f="from" type="text" inputmode="numeric" data-money placeholder="15 000"></div>
               <div class="field"><label for="vTo">до, грн <small>(необов'язково)</small></label><input id="vTo" data-f="to" type="text" inputmode="numeric" data-money placeholder="22 000"></div>
               <div class="field"><label for="vCity">Місто</label><input id="vCity" data-f="city" type="text" list="cities"></div>
@@ -192,6 +193,7 @@
   </div>
 
   <script src="js/common.js"></script>
+  <script src="js/professions.js"></script>
   <script src="js/social.js"></script>
   <script src="js/cabinet.js"></script>
 </body>

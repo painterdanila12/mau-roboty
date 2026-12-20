@@ -60,11 +60,79 @@
     return e;
   }
 
-  function roll() {
+  /* ---------- Анімація «колода» ----------
+     Лише вигляд: вибірка вже зроблена чесно вище, анімація на неї не впливає.
+     Старі картки злітаються в стос у центрі, нові роздаються з нього по місцях, лічильник «добігає». */
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate;
+  let busy = false;
+
+  // Невеликий випадковий нахил карти в стосі (для краси, не для вибірки — тому Math.random)
+  const tilt = () => (Math.random() * 14 - 7).toFixed(1) + 'deg';
+
+  function toCenter(card) {
+    const L = list.getBoundingClientRect(), r = card.getBoundingClientRect();
+    return {
+      x: L.left + L.width / 2 - (r.left + r.width / 2),
+      y: Math.min(L.height / 2, 160) - (r.top - L.top + r.height / 2)
+    };
+  }
+
+  function gather() {
+    const cards = Array.from(list.children);
+    if (!cards.length) return Promise.resolve();
+    return Promise.all(cards.map((c, i) => {
+      const d = toCenter(c);
+      return c.animate([
+        { transform: 'none' },
+        { transform: `translate(${d.x}px, ${d.y}px) rotate(${tilt()}) scale(.9)`, opacity: i < cards.length - 2 ? 0 : 1 }
+      ], { duration: 280, delay: i * 25, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' }).finished;
+    }));
+  }
+
+  function deal() {
+    Array.from(list.children).forEach((c, i) => {
+      const d = toCenter(c);
+      c.animate([
+        { transform: `translate(${d.x}px, ${d.y}px) rotate(${tilt()}) scale(.9)`, opacity: 0 },
+        { opacity: 1, offset: .25 },
+        { transform: 'none', opacity: 1 }
+      ], { duration: 560, delay: 60 + i * 70, easing: 'cubic-bezier(.3,.7,.2,1.05)', fill: 'backwards' });
+    });
+  }
+
+  // Число в підказці «добігає» від 0; програвач екрана чує лише готовий текст
+  function setInfo(text, n) {
+    const shown = el('span', null);
+    shown.setAttribute('aria-hidden', 'true');
+    const sr = el('span', 'visually-hidden', text);
+    info.replaceChildren(shown, sr);
+    if (n == null || still()) { shown.textContent = text; return; }
+    const at = text.indexOf(String(n));
+    const before = text.slice(0, at), after = text.slice(at + String(n).length);
+    const num = el('span', 'random-info__n', '0');
+    shown.append(before, num, after);
+    const t0 = performance.now(), dur = Math.min(700, 250 + n * 12);
+    (function step(t) {
+      const k = Math.min(1, (t - t0) / dur);
+      num.textContent = Math.round(n * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+
+  async function roll() {
+    if (busy) return;
     const want = parseInt(salaryInput.value.replace(/\D/g, ''), 10) || 0;
     MR.store.set('mr-random-salary', want || null);
     const fits = allVacancies().filter((v) => Math.max(v.from, v.to || 0) >= want);
     const shown = pick(fits, SHOW);
+    const animate = !still() && !panel.hidden;
+
+    if (animate) {
+      busy = true;
+      form.classList.add('is-shuffling');
+      list.style.minHeight = list.offsetHeight + 'px';   // висота не «стрибає», поки стос у центрі
+      await gather();
+    }
 
     list.replaceChildren(...shown.map((v) => {
       const li = el('li', 'rcard card');
@@ -77,15 +145,18 @@
     }));
 
     if (!fits.length) {
-      info.textContent = 'Поки немає вакансій від ' + money(want) + ' грн. Спробуйте трохи меншу суму.';
+      setInfo('Поки немає вакансій від ' + money(want) + ' грн. Спробуйте трохи меншу суму.');
     } else {
-      info.textContent = (want ? 'Підходять ' : 'Усього ') + fits.length + ' ' + plural(fits.length) +
+      setInfo((want ? 'Підходять ' : 'Усього ') + fits.length + ' ' + plural(fits.length) +
         (want ? ' від ' + money(want) + ' грн' : '') +
-        '. Показуємо ' + shown.length + ' навмання — кожна мала однаковий шанс.';
+        '. Показуємо ' + shown.length + ' навмання — кожна мала однаковий шанс.', fits.length);
     }
     again.hidden = fits.length <= SHOW;
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      list.classList.remove('is-rolling'); void list.offsetWidth; list.classList.add('is-rolling');
+
+    if (animate) {
+      list.style.minHeight = '';
+      deal();
+      setTimeout(() => { busy = false; form.classList.remove('is-shuffling'); }, 60 + shown.length * 70 + 300);
     }
   }
 

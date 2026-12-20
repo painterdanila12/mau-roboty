@@ -24,7 +24,7 @@
 
   list.innerHTML = picks.map((v) => {
     const pay = v.to && v.to !== v.from ? money(v.from) + '–' + money(v.to) : 'від ' + money(v.from);
-    return '<li class="vcard">' +
+    return '<li class="vcard" data-cat="' + esc(v.cat || '') + '">' +
       '<h3>' + esc(v.title) + '</h3>' +
       '<span class="vcard__pay">' + pay + '&nbsp;₴</span>' +
       '<p class="vcard__meta">' + esc(v.company) + ' · ' + esc(v.city) + ' · ' + esc(v.schedule) + '</p>' +

@@ -1,0 +1,107 @@
+/* Маю роботу — свіжі акценти головної (2026-12-21, за мотивами Awwwards; вигляд v4 — під jetbrains.com):
+   гасло над заголовком, слово, що змінюється, біжучий рядок вакансій, великий знак у підвалі,
+   «колода» в рандомайзері. Лише змінні зі style.css. Увесь рух вимикається при «зменшити рух». */
+
+/* ---------- Головний блок: гасло + великий заголовок ---------- */
+.hero__inner {
+  grid-template-areas: "seg prev" "kick prev" "title prev" "lead prev" "search search" "toast toast" "rand rand";
+  grid-template-rows: auto auto auto 1fr auto auto auto;
+}
+/* Гасло: три моноширинні ярлики різних кольорів (без крапок-розділювачів) */
+.hero__kicker {
+  grid-area: kick; margin-top: var(--s5);
+  display: flex; flex-wrap: wrap; gap: 6px;
+  font-family: var(--font-mono); font-size: .875rem; font-weight: 500; letter-spacing: .02em; text-transform: uppercase;
+}
+.hero__kicker span { padding: 4px 10px; border-radius: 8px; background: var(--c3); color: var(--ink-fix); }
+.hero__kicker span:nth-child(1) { background: var(--c6); }
+.hero__kicker span:nth-child(3) { background: var(--c5); }
+
+.hero .hero__title {
+  margin-top: var(--s3); max-width: none;
+  font-size: clamp(2.875rem, 6.6vw, 5.5rem); letter-spacing: -0.05em; line-height: 1;
+}
+/* Слово, що змінюється (js/rotator.js): завжди окремим рядком, тож висота заголовка не стрибає */
+/* Слово виділене, як маркером: жовта плашка, трохи навскіс — «від руки» */
+.rot {
+  display: block; width: fit-content; margin-top: .08em; padding: 0 .14em .04em;
+  border-radius: .14em; background: var(--c2); color: var(--ink-fix);
+  transform: rotate(-1.2deg);
+  transition: opacity 260ms var(--ease), transform 420ms var(--spring), filter 260ms var(--ease);
+}
+.rot.is-out { opacity: 0; transform: rotate(-1.2deg) translateY(-.22em); filter: blur(4px); }
+.rot.is-in  { opacity: 0; transform: rotate(-1.2deg) translateY(.28em); filter: blur(4px); transition: none; }
+
+@media (max-width: 960px) {
+  .hero__inner { grid-template-rows: none; grid-template-areas: "seg" "kick" "title" "lead" "search" "toast" "rand" "prev"; }
+}
+@media (max-width: 520px) {
+  .hero__kicker { margin-top: var(--s4); }
+}
+
+/* ---------- Біжучий рядок вакансій ---------- */
+.hero:has(.ticker:not([hidden])) { padding-bottom: 0; }   /* рядок закриває головний блок знизу */
+.ticker {
+  display: flex; align-items: center; gap: var(--s1);
+  margin-top: var(--s6); padding-right: var(--s2);
+  border-block: 1px solid var(--hairline);
+  font-family: var(--font-mono);
+}
+.ticker__track {
+  flex: 1; min-width: 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+.ticker__list { display: flex; width: max-content; animation: ticker var(--dur, 60s) linear infinite; }
+.ticker__item {
+  display: flex; align-items: baseline; gap: 10px; padding: 18px 0;
+  white-space: nowrap; font-size: 1rem; font-weight: 500;
+}
+.ticker__item::after { content: "/"; margin: 0 24px; color: var(--text-3); font-weight: 400; }
+.ticker__city { color: var(--text-2); font-weight: 500; }
+.ticker__item b { padding: 1px 8px; border-radius: 6px; background: var(--c2); color: var(--ink-fix); font-weight: 700; }
+.ticker__item:nth-child(3n+2) b { background: var(--c3); }
+.ticker__item:nth-child(3n) b { background: var(--c4); }
+.ticker:hover .ticker__list,
+.ticker:focus-within .ticker__list,
+.ticker.is-paused .ticker__list { animation-play-state: paused; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+.ticker__pause {
+  flex: none; display: grid; place-items: center; width: 44px; height: 44px;
+  border: 0; border-radius: 50%; background: transparent; color: var(--text-2); cursor: pointer;
+  transition: background-color var(--t) var(--ease), color var(--t) var(--ease);
+}
+.ticker__pause:hover { background: var(--bg-tint); color: var(--text); }
+.ticker__pause svg { width: 20px; height: 20px; }
+.ticker__pause .i-play { display: none; }
+.ticker.is-paused .ticker__pause .i-play { display: block; }
+.ticker.is-paused .ticker__pause .i-pause { display: none; }
+
+/* ---------- Підвал: великий знак на всю ширину, ледь помітний, «тоне» донизу ---------- */
+.footer--big { overflow: hidden; }
+.footer--big .wrap { container-type: inline-size; }
+.footer__mark {
+  margin: var(--s5) 0 calc(-0.2em);
+  font-size: 17vw; font-size: 19.5cqi;
+  font-family: var(--font-display); font-weight: 800; letter-spacing: -0.065em; line-height: .8; text-align: center; white-space: nowrap;
+  color: transparent;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--text) 10%, transparent) 20%, transparent 95%);
+  -webkit-background-clip: text; background-clip: text;
+  user-select: none; pointer-events: none;
+}
+
+/* ---------- Рандомайзер: «колода» (js/random.js тасує картки через Web Animations) ---------- */
+.random__list { position: relative; }
+.random__list .rcard { will-change: transform; }
+.random-info__n { display: inline-block; min-width: 2ch; font-weight: 700; color: var(--text); }
+.random__shuffle-icon { transition: transform 600ms var(--spring); }
+.random__form.is-shuffling .random__shuffle-icon { transform: rotate(180deg); }
+
+/* ---------- Без руху ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ticker__list { animation: none !important; }
+  .ticker__track { overflow-x: auto; }
+  .ticker__pause { display: none; }
+  .rot { transition: none !important; }
+}

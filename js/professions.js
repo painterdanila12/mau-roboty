@@ -40,6 +40,15 @@ window.MR_PROF = (function () {
     return [...set].sort((a, b) => a.localeCompare(b, 'uk'));
   };
 
+  // Підказки на ru/en перекладає i18n.js, тож у поле потрапляє перекладена назва.
+  // canonical() повертає її українською, як вона записана тут: зберігати й порівнювати варто саме її.
+  function canonical(value) {
+    const v = String(value || '').trim().toLowerCase();
+    if (!v) return '';
+    const hit = list('').find((p) => p.toLowerCase() === v || (window.MR && MR.t(p).toLowerCase() === v));
+    return hit || String(value).trim();
+  }
+
   let n = 0;
   function attach(input, sector) {
     let dl = input.list;
@@ -54,5 +63,5 @@ window.MR_PROF = (function () {
 
   document.querySelectorAll('input[data-professions]').forEach((i) => attach(i, i.dataset.professions));
 
-  return { SECTORS, list, attach };
+  return { SECTORS, list, attach, canonical };
 })();

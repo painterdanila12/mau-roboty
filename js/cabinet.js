@@ -49,7 +49,7 @@
   named.forEach((el) => {
     const v = data[el.name];
     if (el.type === 'checkbox') el.checked = Array.isArray(v) && v.includes(el.value);
-    else if (v != null) el.value = v;
+    else if (v != null) el.value = el.hasAttribute('data-professions') ? MR.t(v) : v; // показ — мовою інтерфейсу
   });
 
   form.addEventListener('input', onField);
@@ -58,9 +58,12 @@
     const el = e.target;
     if (!el.name) return; // поля рекомендацій/вакансій зберігаються окремо
     if (el.type === 'checkbox') data[el.name] = $$('[name="' + el.name + '"]:checked', form).map((c) => c.value);
-    else data[el.name] = el.value.trim();
+    else data[el.name] = el.hasAttribute('data-professions') ? canon(el.value) : el.value.trim();
     save();
   }
+
+  // Професії зберігаємо українською назвою зі списку (js/professions.js), свій текст — як є
+  const canon = (v) => (window.MR_PROF && MR_PROF.canonical) ? MR_PROF.canonical(v.trim()) : v.trim();
 
   // Гроші: лише цифри, на виході з поля — «15 000»
   const fmtMoney = (v) => { const d = String(v).replace(/\D/g, ''); return d ? Number(d).toLocaleString('uk-UA') : ''; };
@@ -231,7 +234,10 @@
   $('[data-add-cancel]', addForm).addEventListener('click', () => toggleAdd(false));
   $('[data-add-save]', addForm).addEventListener('click', () => {
     const o = {};
-    fields.forEach((f) => { o[f.dataset.f] = f.dataset.money !== undefined ? fmtMoney(f.value) : f.value.trim(); });
+    fields.forEach((f) => {
+      o[f.dataset.f] = f.dataset.money !== undefined ? fmtMoney(f.value)
+        : f.hasAttribute('data-professions') ? canon(f.value) : f.value.trim();
+    });
     if (!valid[listKey](o)) { $('[data-add-error]', addForm).hidden = false; return; }
     o.added = new Date().toISOString();
     if (listKey === 'vacancies') data[listKey].unshift(o); else data[listKey].push(o);

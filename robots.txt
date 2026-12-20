@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /cabinet-seeker.html
+Disallow: /cabinet-employer.html
+Disallow: /placeholders.html
+
+Sitemap: https://mauroboty.com/sitemap.xml

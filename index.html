@@ -57,12 +57,16 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700;800&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <script src="js/theme.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/i18n-dict.js"></script>
+  <script src="js/i18n-info.js"></script>
+  <script src="js/i18n-top.js"></script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/info.css">
+  <link rel="stylesheet" href="css/states.css">
+  <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
   <a class="skip" href="#search">Перейти до пошуку</a>
@@ -102,7 +106,9 @@
           <span class="segmented__thumb" aria-hidden="true"></span>
         </div>
 
-        <h1 class="hero__title" data-text-seeker='Робота, яка вам&nbsp;підходить.' data-text-employer='Люди, яких ви&nbsp;шукаєте.'>Робота, яка вам&nbsp;підходить.</h1>
+        <!-- Гасло-обіцянка (принципи 6–7). Заголовок: останнє слово змінюється (js/rotator.js), без JS лишається перше -->
+        <p class="hero__kicker"><span>Безкоштовно</span><span>Чесно</span><span>Назавжди</span></p>
+        <h1 class="hero__title" data-text-seeker='Робота <span class="rot" data-rot="для вас.|поруч.|до душі.|без обману.">для вас.</span>' data-text-employer='Люди <span class="rot" data-rot="у команду.|на зміну.|надовго.|поруч.">у команду.</span>'>Робота <span class="rot" data-rot="для вас.|поруч.|до душі.|без обману.">для вас.</span></h1>
         <p class="hero__lead" data-text-seeker="Напишіть, ким хочете працювати, і де. Решту підкажемо." data-text-employer="Напишіть, кого шукаєте, і де. Покажемо готових до роботи.">Напишіть, ким хочете працювати, і де. Решту підкажемо.</p>
 
         <!-- Приклади вакансій поруч із заголовком (js/hero.js; поки з демо-набору) -->
@@ -116,7 +122,7 @@
             <label for="q" data-text-seeker="Професія або посада" data-text-employer="Кого шукаєте">Професія або посада</label>
             <div class="field__control">
               <svg class="field__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-              <input id="q" name="q" type="text" autocomplete="off" placeholder="Наприклад, кухар" data-ph-seeker="Наприклад, кухар" data-ph-employer="Наприклад, бухгалтер">
+              <input id="q" name="q" type="text" autocomplete="off" data-professions placeholder="Наприклад, кухар" data-ph-seeker="Наприклад, кухар" data-ph-employer="Наприклад, бухгалтер">
             </div>
           </div>
           <div class="field">
@@ -146,6 +152,16 @@
           Випадкові вакансії
         </button>
       </div>
+
+      <!-- Біжучий рядок вакансій (js/ticker.js; поки з демо-набору). Кнопка «Пауза» — для тих, кому рух заважає -->
+      <div class="ticker" id="ticker" aria-label="Свіжі вакансії" role="region" hidden>
+        <div class="ticker__track"><ul class="ticker__list" id="tickerList"></ul></div>
+        <button class="ticker__pause" id="tickerPause" type="button" aria-pressed="false" title="Зупинити рядок">
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>
+          <span class="visually-hidden">Зупинити рядок</span>
+        </button>
+      </div>
     </section>
 
     <!-- 2б. Рандомайзер вакансій (лише для шукача) -->
@@ -162,7 +178,7 @@
                 <input id="rSalary" name="salary" type="text" inputmode="numeric" autocomplete="off" placeholder="Наприклад, 20000">
               </div>
             </div>
-            <button class="btn btn--primary btn--lg" type="submit">Перемішати</button>
+            <button class="btn btn--primary btn--lg" type="submit"><svg class="random__shuffle-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h3.5c2 0 3.2 1 4.3 2.7l.4.6M4 17h3.5c2 0 3.2-1 4.3-2.7l2.4-3.6C15.3 9 16.5 7 18.5 7H20M17.5 4.5L20 7l-2.5 2.5M15.5 15.7c.8.8 1.7 1.3 3 1.3H20M17.5 14.5L20 17l-2.5 2.5"/></svg>Перемішати</button>
           </form>
 
           <p class="random__info" id="randomInfo" role="status" aria-live="polite"></p>
@@ -566,13 +582,18 @@
         <span>© 2026 Маю роботу · Безкоштовно для всіх, назавжди · Відкритий код</span>
         <span>Зроблено в Україні 💙💛</span>
       </div>
+      <p class="footer__mark" aria-hidden="true" data-no-i18n>mauroboty</p>
     </div>
   </footer>
 
   <script src="js/common.js"></script>
+  <script src="js/professions.js"></script>
   <script src="js/vacancies-demo.js"></script>
   <script src="js/random.js"></script>
   <script src="js/hero.js"></script>
+  <script src="js/ticker.js"></script>
+  <script src="js/rotator.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/prefill.js"></script>
 </body>
 </html>

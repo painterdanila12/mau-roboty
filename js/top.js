@@ -24,7 +24,7 @@
   const C = (name, title, city, cat, type, min, exp, checks, links) =>
     ({ name, title, city, cat, pay: { type, min }, exp, checks, links: links || {} });
 
-  const HORA = { instagram: 'khmilna.hora', linkedin: 'company/khmilna-hora', email: 'robota@khmilna-hora.ua' };
+  const HORA = { instagram: 'khmilna.hora', linkedin: 'company/khmilna-hora', email: 'robota@khmilna-hora.example.com' };
   const ROZLYV = { instagram: 'rozlyv.shop' };
   const DVIR = { instagram: 'staryi.dvir', linkedin: 'company/staryi-dvir' };
   const PINTA = { linkedin: 'company/pinta-distribution' };
@@ -50,13 +50,13 @@
     V('Продавець пива', 'Кіоск «Свіже пиво»', 'Львів', 'beer', 'month', 0, null, 'Позмінно', ALL),                            // оплату не вказано
 
     // Інші напрямки
-    V('Senior Backend-розробник (Go)', 'Брайтлайн', 'remote', 'office', 'month', 180000, 230000, 'Повний день', ALL, { linkedin: 'company/brightline', github: 'brightline', email: 'jobs@brightline.ua' }),
+    V('Senior Backend-розробник (Go)', 'Брайтлайн', 'remote', 'office', 'month', 180000, 230000, 'Повний день', ALL, { linkedin: 'company/brightline', github: 'brightline', email: 'jobs@brightline.example.com' }),
     V('QA-інженер', 'Брайтлайн', 'remote', 'office', 'month', 70000, 90000, 'Повний день', ALL, { linkedin: 'company/brightline', github: 'brightline' }),
     V('Головний бухгалтер', 'Агро-Захід', 'Львів', 'office', 'month', 85000, 95000, 'Повний день', ALL, { linkedin: 'company/agro-zakhid' }),
     V('Product-дизайнер', 'Кавун Лабс', 'Київ', 'office', 'month', 120000, null, 'Гібрид', ALL, { linkedin: 'company/kavun', instagram: 'kavun.labs' }),
     V('Електрик 5 розряду', 'Енергобуд', 'Київ', 'build', 'hour', 420, 500, 'Вахта 15/15', ALL, { instagram: 'energobud' }),
     V('Зварювальник (TIG)', 'Метал Профі', 'Дніпро', 'build', 'hour', 380, null, 'Повний день', ALL),
-    V('Водій категорії CE (міжнародні рейси)', 'Трансвей', 'Львів', 'drive', 'month', 95000, 120000, 'Рейси по ЄС', ALL, { email: 'hr@transway.ua' }),
+    V('Водій категорії CE (міжнародні рейси)', 'Трансвей', 'Львів', 'drive', 'month', 95000, 120000, 'Рейси по ЄС', ALL, { email: 'hr@transway.example.com' }),
     V('Водій таксі', 'Сіті Кар', 'Одеса', 'drive', 'hour', 250, 350, 'Гнучкий', ALL),
     V('Шеф-кухар', 'Ресторан «Пагорб»', 'Київ', 'food', 'month', 75000, 90000, 'Позмінно', ALL, { instagram: 'pagorb.rest' }),
     V('Бариста', 'Зерно', 'Львів', 'food', 'hour', 160, 200, 'Неповний день', ALL, { instagram: 'zerno.coffee' }),
@@ -152,11 +152,16 @@
     }
   };
 
-  const plural = (n, [one, few, many]) => {
+  // Переклади: js/i18n-top.js. Склеєні рядки — лише через T('… {n} …', { n }), інакше словник їх не впізнає.
+  const T = (s, vars) => MR.t(s, vars);
+  const EN = () => MR.locale() === 'en-GB';
+  const plural = (n, forms) => {
+    const [one, few, many] = forms.map((f) => T(f));
+    if (EN()) return n === 1 ? one : many;
     const a = n % 10, b = n % 100;
     return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many;
   };
-  const money = (n) => n.toLocaleString('uk-UA').replace(/\u00a0/g, '\u202f');
+  const money = (n) => n.toLocaleString(MR.locale()).replace(/[\u00a0\u202f,]/g, '\u202f');
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const cityName = (c) => c === 'remote' ? 'Віддалено' : c;
 
@@ -178,23 +183,23 @@
   /* ---------- Відмалювання ---------- */
   const list = $('#list'), empty = $('#empty'), count = $('#count');
   const VERIFIED = '<span class="verified" title="Перевірено повністю"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.4 1.8 3-.1.9 2.8 2.4 1.8-.9 2.9.9 2.8-2.4 1.8-.9 2.8-3-.1L12 21.5l-2.4-1.8-3 .1-.9-2.8-2.4-1.8.9-2.8-.9-2.9 2.4-1.8.9-2.8 3 .1z"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg><span>Перевірено</span></span>';
-  const rank = (i) => '<span class="rank" aria-label="Місце ' + (i + 1) + '">' + (i + 1) + '</span>';
+  const rank = (i) => '<span class="rank" aria-label="' + esc(T('Місце {n}', { n: i + 1 })) + '">' + (i + 1) + '</span>';
 
   function payHtml(pay) {
-    const unit = pay.type === 'hour' ? '₴/год' : '₴/міс';
-    const main = (pay.max ? money(pay.min) + '–' + money(pay.max) : 'від ' + money(pay.min)) + ' ' + unit;
-    const hint = pay.type === 'hour' ? '≈ ' + money(pay.min * HOURS_PER_MONTH) + ' ₴/міс при повному дні' : '';
+    const unit = T(pay.type === 'hour' ? '₴/год' : '₴/міс');
+    const main = pay.max ? money(pay.min) + '–' + money(pay.max) + ' ' + unit : T('від {n}', { n: money(pay.min) + ' ' + unit });
+    const hint = pay.type === 'hour' ? T('≈ {n} ₴/міс при повному дні', { n: money(pay.min * HOURS_PER_MONTH) }) : '';
     return '<p class="pay"><strong>' + main + '</strong>' + (hint ? '<small>' + hint + '</small>' : '') + '</p>';
   }
 
   function itemHtml(it, i, tab) {
     const vac = tab === 'seeker';
-    const meta = [cityName(it.city), vac ? it.sched : 'Досвід ' + it.exp + ' ' + plural(it.exp, ['рік', 'роки', 'років'])];
+    const meta = [cityName(it.city), vac ? it.sched : T('Досвід {n}', { n: it.exp + ' ' + plural(it.exp, ['рік', 'роки', 'років']) })];
     return '<li class="top-item card">' + rank(i) +
       '<div class="top-item__body">' +
         '<h3>' + esc(it.title) + '</h3>' +
         '<p class="who">' + esc(vac ? it.company : it.name) + ' ' + VERIFIED + '</p>' +
-        '<p class="meta">' + meta.map(esc).join(' · ') + '</p>' +
+        '<p class="meta">' + meta.map((m) => '<span>' + esc(m) + '</span>').join(' · ') + '</p>' +
         socialHtml(it.links) +
       '</div>' +
       '<div class="top-item__side">' + payHtml(it.pay) +
@@ -203,19 +208,20 @@
   }
 
   function companyHtml(c, i) {
-    const unit = c.unit === 'hour' ? '₴/год' : '₴/міс';
+    const unit = T(c.unit === 'hour' ? '₴/год' : '₴/міс');
     const n = c.list.length;
-    const jobs = c.list.slice(0, 3).map((v) => v.title).join(', ') + (n > 3 ? ' і ще ' + (n - 3) : '');
+    const jobs = c.list.slice(0, 3).map((v) => T(v.title)).join(', ') + (n > 3 ? ' ' + T('і ще {n}', { n: n - 3 }) : '');
     return '<li class="top-item card">' + rank(i) +
       '<div class="top-item__body">' +
         '<h3>' + esc(c.name) + '</h3>' +
         '<p class="who">' + VERIFIED + '</p>' +
-        '<p class="meta">' + esc(c.cities.map(cityName).join(', ')) + ' · ' + n + ' ' + plural(n, ['відкрита вакансія', 'відкриті вакансії', 'відкритих вакансій']) + '</p>' +
-        '<p class="co-jobs">' + esc(jobs) + '</p>' +
+        '<p class="meta">' + esc(c.cities.map((x) => T(cityName(x))).join(', ')) + ' · ' + n + ' ' + plural(n, ['відкрита вакансія', 'відкриті вакансії', 'відкритих вакансій']) + '</p>' +
+        '<p class="co-jobs" data-no-i18n>' + esc(jobs) + '</p>' +
         socialHtml(c.links) +
       '</div>' +
       '<div class="top-item__side">' +
-        '<p class="pay"><strong>від ' + money(c.avg) + ' ' + unit + '</strong><small>у середньому' + (n > 1 ? ' · найвища ' + money(c.best) + ' ' + unit : '') + '</small></p>' +
+        '<p class="pay"><strong>' + T('від {n}', { n: money(c.avg) + ' ' + unit }) + '</strong><small>' +
+          (n > 1 ? T('у середньому · найвища {n}', { n: money(c.best) + ' ' + unit }) : T('у середньому')) + '</small></p>' +
         '<button class="btn btn--primary" type="button" data-co="' + esc(c.name) + '">' + (n > 1 ? 'Усі вакансії' : 'Вакансія') + '</button>' +
       '</div></li>';
   }
@@ -231,7 +237,7 @@
     $('[data-title]').textContent = t.title;
     $('[data-lead]').textContent = t.lead;
     $('[data-q-label]').textContent = t.q;
-    document.title = t.title + ' — Маю роботу';
+    document.title = T(t.title) + ' — ' + T('Маю роботу');
     MR_PROF.attach(form.elements.q, state.cat === 'beer' ? 'beer' : '');
 
     // Фільтр компанії діє лише на вкладці «Вакансії»
@@ -239,9 +245,9 @@
     $('#coBar').hidden = !co;
     if (co) $('[data-co-name]').textContent = co;
 
-    const q = state.q.trim().toLowerCase();
+    const q = MR_PROF.canonical(state.q).toLowerCase(); // «Пивовар» на ru/en → українська назва зі списку
     const matched = (kind === 'candidate' ? CANDIDATES : VACANCIES).filter((it) =>
-      (!q || it.title.toLowerCase().includes(q)) &&
+      (!q || (it.title + '\n' + T(it.title)).toLowerCase().includes(q)) &&
       (!state.city || it.city === state.city) &&
       (!state.cat || it.cat === state.cat) &&
       (state.pay === 'all' || it.pay.type === state.pay) &&
@@ -257,30 +263,30 @@
       shown = all.slice(0, TOP_N);
       list.innerHTML = shown.map(companyHtml).join('');
       count.textContent = shown.length
-        ? 'Найкращі ' + shown.length + ' ' + plural(shown.length, t.noun) + ' за вашим фільтром.' +
-          (skippedCo ? ' Ще ' + skippedCo + ' не показуємо: компанію перевірено не повністю або оплату не вказано.' : '')
+        ? T('Найкращі {n} за вашим фільтром.', { n: shown.length + ' ' + plural(shown.length, t.noun) }) +
+          (skippedCo ? ' ' + T('Ще {n} не показуємо: компанію перевірено не повністю або оплату не вказано.', { n: skippedCo }) : '')
         : '';
     } else {
       shown = ok.slice(0, co ? ok.length : TOP_N);
       list.innerHTML = shown.map((it, i) => itemHtml(it, i, state.tab)).join('');
       count.textContent = shown.length
-        ? (co ? 'Усі ' : 'Найкращі ') + shown.length + ' ' + plural(shown.length, t.noun) + ' за вашим фільтром.' +
-          (skipped ? ' Ще ' + skipped + ' не показуємо: профіль перевірено не повністю або оплату не вказано.' : '')
+        ? T(co ? 'Усі {n} за вашим фільтром.' : 'Найкращі {n} за вашим фільтром.', { n: shown.length + ' ' + plural(shown.length, t.noun) }) +
+          (skipped ? ' ' + T('Ще {n} не показуємо: профіль перевірено не повністю або оплату не вказано.', { n: skipped }) : '')
         : '';
     }
     empty.hidden = shown.length > 0;
 
-    const checks = CHECKS[kind].map(([, l]) => l).join(', ');
+    const v = { checks: CHECKS[kind].map(([, l]) => T(l)).join(', '), h: HOURS_PER_MONTH };
     const rules = state.tab === 'companies' ? [
-      'Лише повністю перевірені компанії: ' + checks + '.',
-      'Рахуємо середню гарантовану оплату («від», а не «до») їхніх відкритих вакансій за вашим фільтром.',
-      'Погодинну оплату переводимо в місяць як ' + HOURS_PER_MONTH + ' год (повний день). Якщо оплата рівна, вище та компанія, у якої більше вакансій.',
-      'Місце в топі не можна купити.'
+      T('Лише повністю перевірені компанії: {checks}.', v),
+      T('Рахуємо середню гарантовану оплату («від», а не «до») їхніх відкритих вакансій за вашим фільтром.'),
+      T('Погодинну оплату переводимо в місяць як {h} год (повний день). Якщо оплата рівна, вище та компанія, у якої більше вакансій.', v),
+      T('Місце в топі не можна купити.')
     ] : [
-      'Лише повністю перевірені ' + (kind === 'vacancy' ? 'роботодавці' : 'кандидати') + ': ' + checks + '.',
-      'Лише з указаною оплатою. Рахуємо гарантовану суму — «від», а не «до».',
-      'Погодинну оплату порівнюємо з місячною як ' + HOURS_PER_MONTH + ' год на місяць (повний день). Або оберіть «За годину» — тоді порівнюємо лише погодинну.',
-      'Місце в топі не можна купити.'
+      T(kind === 'vacancy' ? 'Лише повністю перевірені роботодавці: {checks}.' : 'Лише повністю перевірені кандидати: {checks}.', v),
+      T('Лише з указаною оплатою. Рахуємо гарантовану суму — «від», а не «до».'),
+      T('Погодинну оплату порівнюємо з місячною як {h} год на місяць (повний день). Або оберіть «За годину» — тоді порівнюємо лише погодинну.', v),
+      T('Місце в топі не можна купити.')
     ];
     $('[data-rules]').innerHTML = rules.map((s) => '<li>' + esc(s) + '</li>').join('');
 

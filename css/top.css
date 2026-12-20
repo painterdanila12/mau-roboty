@@ -1,21 +1,15 @@
 /* Маю роботу — сторінка «Топ» (top.html). Кольори й розміри — лише змінні з style.css. */
 
 .top-hero { position: relative; isolation: isolate; padding: var(--s6) 0 var(--s5); text-align: center; }
-.top-hero::before {
-  content: ""; position: absolute; z-index: -1; inset: -10% -10% auto; height: 110%;
-  background:
-    radial-gradient(40% 45% at 30% 35%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%),
-    radial-gradient(38% 42% at 72% 30%, color-mix(in srgb, var(--success) 8%, transparent), transparent 70%);
-  filter: blur(20px); pointer-events: none;
-}
+
 .top-hero__inner { display: flex; flex-direction: column; align-items: center; }
-.top-hero__title { margin-top: var(--s4); font-size: clamp(2.25rem, 6vw, 3.75rem); font-weight: 800; letter-spacing: -0.035em; }
+.top-hero__title { margin-top: var(--s4); font-size: clamp(2.5rem, 7vw, 4.5rem); font-weight: 800; letter-spacing: -0.045em; }
 .top-hero__lead { margin-top: var(--s2); color: var(--text-2); font-size: clamp(1.0625rem, 2vw, 1.25rem); max-width: 40ch; }
 
 .top-filter {
   margin-top: var(--s5); width: 100%; max-width: 980px; padding: var(--s4);
   display: grid; gap: var(--s3); grid-template-columns: 1.3fr 1fr 1fr; align-items: end; text-align: left;
-  box-shadow: var(--shadow-lg), var(--highlight);
+  box-shadow: inset 0 0 0 2px var(--ink);
 }
 .top-filter select {
   appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 44px;
@@ -41,34 +35,37 @@
 .rules summary::after { content: "›"; margin-left: 6px; transition: transform var(--t) var(--ease); }
 .rules[open] summary::after { transform: rotate(90deg); }
 .rules ul { margin-top: var(--s1); padding: var(--s3) var(--s4); border-radius: var(--r-inner); background: var(--bg-tint); max-width: 520px; }
-.rules li { position: relative; padding-left: 22px; color: var(--text-2); }
+.rules li { position: relative; padding-left: 28px; color: var(--text-2); }
 .rules li + li { margin-top: 6px; }
-.rules li::before { content: ""; position: absolute; left: 4px; top: .65em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.rules li::before { content: "—"; position: absolute; left: 0; top: 0; font-family: var(--font-mono); color: var(--text-3); }
 
 .top-list { display: grid; gap: var(--s3); }
 .top-item { display: grid; grid-template-columns: auto 1fr auto; gap: var(--s4); align-items: center; padding: var(--s4); }
 .rank {
   display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px;
-  font-family: var(--font-display); font-size: 1.375rem; font-weight: 700; color: var(--accent);
-  background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent-line);
+  font-family: var(--font-mono); font-size: 1.375rem; font-weight: 700; color: var(--text);
+  background: transparent; box-shadow: inset 0 0 0 1.5px var(--line);
 }
-.top-item:nth-child(-n+3) .rank { background: var(--text); color: var(--bg); box-shadow: none; } /* як головні кнопки: темне в світлій темі, світле в темній */
+/* Перші три місця — кольорові плашки з темним номером */
+.top-item:nth-child(-n+3) .rank { background: var(--c1); color: var(--ink-fix); box-shadow: none; }
+.top-item:nth-child(2) .rank { background: var(--c2); }
+.top-item:nth-child(3) .rank { background: var(--c3); }
 .top-item h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
 .who { margin-top: 2px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-weight: 500; }
 .meta { margin-top: 2px; color: var(--text-2); font-size: 1rem; }
 
-.verified { display: inline-flex; align-items: center; gap: 4px; font-size: .875rem; font-weight: 600; color: var(--success); }
-.verified svg { width: 18px; height: 18px; stroke-width: 1.8; fill: var(--success-soft); }
+.verified { display: inline-flex; align-items: center; gap: 4px; font-size: .875rem; font-weight: 600; color: var(--accent); }
+.verified svg { width: 18px; height: 18px; stroke-width: 1.8; fill: var(--accent-soft); }
 
 .socs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--s2); }
 .soc {
-  display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: var(--r-pill);
-  font-size: .875rem; font-weight: 600; color: var(--text); background: var(--bg-tint); box-shadow: inset 0 0 0 1px var(--hairline);
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 8px;
+  font-family: var(--font-mono); font-size: .875rem; font-weight: 500; color: var(--text); background: var(--bg-tint); box-shadow: inset 0 0 0 1px var(--hairline);
 }
-.soc:hover { text-decoration: none; background: var(--accent-soft); color: var(--accent); }
+.soc:hover { text-decoration: none; background: var(--c3); color: var(--ink-fix); box-shadow: none; }
 
 .top-item__side { display: flex; flex-direction: column; align-items: flex-end; gap: var(--s2); text-align: right; }
-.pay strong { display: block; color: var(--success); font-family: var(--font-display); font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+.pay strong { display: block; color: var(--text); font-family: var(--font-mono); font-size: 1.25rem; font-weight: 700; white-space: nowrap; }
 .pay small { display: block; color: var(--text-2); font-size: .875rem; }
 
 .co-bar { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
