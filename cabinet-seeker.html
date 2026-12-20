@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мій кабінет — Маю роботу</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="js/theme.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/i18n-dict.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/cabinet.css">
+</head>
+<body class="page-cab" data-cabinet="seeker">
+  <a class="skip" href="#content">Перейти до анкети</a>
+  <header class="header">
+    <div class="wrap header__row">
+      <a class="logo" href="index.html" aria-label="Маю роботу, на головну">
+        <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span class="logo__text">Маю роботу</span>
+      </a>
+      <div class="header__actions">
+        <a class="btn btn--ghost header__top" href="top.html">Топ</a>
+        <button class="btn btn--ghost btn--icon theme-toggle" id="themeToggle" type="button" aria-pressed="false" title="Темна тема">
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>
+          <span class="visually-hidden">Змінити тему</span>
+        </button>
+        <button class="btn btn--ghost btn--icon" id="textSize" type="button" aria-pressed="false" title="Більший текст">
+          <span aria-hidden="true" class="aa">A<small>A</small></span><span class="visually-hidden">Збільшити текст</span>
+        </button>
+        <a class="btn btn--secondary" href="index.html#search">Шукати роботу</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap cab">
+    <!-- Бокове меню кабінету -->
+    <aside class="cab__side">
+      <div class="me">
+        <span class="avatar avatar--sm" data-photo-view><span data-initials></span></span>
+        <div class="me__text"><strong data-me-name></strong><small>Шукаю роботу</small></div>
+      </div>
+      <nav class="cab__nav" aria-label="Розділи кабінету">
+        <a href="#s-contacts" class="is-active">Фото й контакти</a>
+        <a href="#s-work">Яку роботу шукаю</a>
+        <a href="#s-cv">Резюме (CV)</a>
+        <a href="#s-refs">Рекомендації</a>
+      </nav>
+      <button class="btn btn--ghost cab__logout" type="button" data-logout>Вийти</button>
+    </aside>
+
+    <main class="cab__main" id="content">
+      <div class="cab__head">
+        <h1>Мій кабінет</h1>
+        <p class="save-state" data-save-state role="status" aria-live="polite">Усе зберігається само</p>
+      </div>
+
+      <div class="welcome card" data-welcome hidden>
+        <strong>Кабінет створено!</strong>
+        <p>Заповніть анкету — це займе 5 хвилин. Кнопки «Зберегти» немає: усе зберігається, щойно ви пишете.</p>
+      </div>
+
+      <!-- Готовність анкети + наступна підказка -->
+      <section class="card progress" aria-labelledby="progTitle">
+        <div class="progress__top">
+          <h2 id="progTitle">Анкета готова на <span data-progress-num>0</span>%</h2>
+        </div>
+        <div class="bar" role="progressbar" aria-labelledby="progTitle" aria-valuemin="0" aria-valuemax="100" data-progress-bar><span></span></div>
+        <p class="progress__hint" data-progress-hint></p>
+      </section>
+
+      <form id="profile" class="panels" novalidate autocomplete="on">
+        <!-- 1. Фото й контакти -->
+        <section class="card panel" id="s-contacts" aria-labelledby="h-contacts">
+          <h2 id="h-contacts">Фото й контакти</h2>
+          <div class="photo-row">
+            <span class="avatar avatar--lg" data-photo-view><span data-initials></span></span>
+            <div class="photo-row__actions">
+              <label class="btn btn--secondary" for="photoInput">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+                <span data-photo-label>Додати фото</span>
+              </label>
+              <input id="photoInput" type="file" accept="image/*" class="visually-hidden" data-photo-input>
+              <button class="btn btn--ghost" type="button" data-photo-remove hidden>Прибрати</button>
+              <p class="field__hint">Світле фото обличчя. З фото відповідають частіше.</p>
+              <p class="field__error" data-photo-error hidden></p>
+            </div>
+          </div>
+          <div class="form-grid form-grid--2">
+            <div class="field field--wide">
+              <label for="fullName">Ім'я та прізвище</label>
+              <input id="fullName" name="fullName" type="text" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="phone">Телефон</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+380">
+            </div>
+            <div class="field">
+              <label for="email">Пошта</label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email">
+            </div>
+            <div class="field field--wide">
+              <label for="city">Місто</label>
+              <input id="city" name="city" type="text" autocomplete="address-level2" list="cities">
+              <datalist id="cities"><option value="Київ"><option value="Львів"><option value="Одеса"><option value="Дніпро"><option value="Харків"></datalist>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Яку роботу шукаю -->
+        <section class="card panel" id="s-work" aria-labelledby="h-work">
+          <h2 id="h-work">Яку роботу шукаю</h2>
+          <div class="form-grid form-grid--2">
+            <div class="field">
+              <label for="position">Посада</label>
+              <input id="position" name="position" type="text" placeholder="Наприклад, продавець-консультант">
+            </div>
+            <div class="field">
+              <label for="salary">Зарплата від, грн на місяць</label>
+              <input id="salary" name="salary" type="text" inputmode="numeric" placeholder="15 000" data-money>
+            </div>
+            <fieldset class="field field--wide">
+              <legend>Графік <small>(можна кілька)</small></legend>
+              <div class="chips">
+                <label class="chip"><input type="checkbox" name="schedule" value="full"><span>Повний день</span></label>
+                <label class="chip"><input type="checkbox" name="schedule" value="part"><span>Неповний день</span></label>
+                <label class="chip"><input type="checkbox" name="schedule" value="shift"><span>Змінний</span></label>
+                <label class="chip"><input type="checkbox" name="schedule" value="remote"><span>Віддалено</span></label>
+              </div>
+            </fieldset>
+            <div class="field field--wide">
+              <label for="about">Коротко про себе</label>
+              <textarea id="about" name="about" rows="4" maxlength="500" data-count placeholder="Досвід, сильні сторони, чого хочете навчитися"></textarea>
+              <p class="field__hint"><span data-count-for="about">0</span> з 500 символів</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Резюме -->
+        <section class="card panel" id="s-cv" aria-labelledby="h-cv">
+          <h2 id="h-cv">Резюме (CV)</h2>
+          <p class="panel__lead">Необов'язково. Якщо резюме вже є — прикріпіть, роботодавець побачить його разом з анкетою.</p>
+          <label class="drop" data-drop for="cvInput">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>
+            <strong>Оберіть файл</strong>
+            <span>або перетягніть сюди · PDF чи Word, до 5 МБ</span>
+          </label>
+          <input id="cvInput" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="visually-hidden" data-cv-input>
+          <div class="file card-inset" data-cv-file hidden>
+            <span class="file__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/></svg>
+            </span>
+            <span class="file__text"><strong data-cv-name></strong><small data-cv-meta></small></span>
+            <label class="btn btn--ghost" for="cvInput">Замінити</label>
+            <button class="btn btn--ghost btn--danger" type="button" data-cv-remove>Видалити</button>
+          </div>
+          <p class="field__error" data-cv-error hidden></p>
+        </section>
+
+        <!-- 4. Рекомендації -->
+        <section class="card panel" id="s-refs" aria-labelledby="h-refs" data-list="refs" data-max="3">
+          <h2 id="h-refs">Рекомендації</h2>
+          <p class="panel__lead">До трьох коротких відгуків від колишніх керівників чи колег. Роботодавці їм довіряють.</p>
+          <ul class="items" data-items></ul>
+          <p class="empty" data-empty>Поки немає рекомендацій.</p>
+
+          <fieldset class="add card-inset" data-add-form hidden>
+            <legend class="add__title">Нова рекомендація</legend>
+            <div class="form-grid form-grid--2">
+              <div class="field"><label for="refName">Хто рекомендує</label><input id="refName" data-f="name" type="text" placeholder="Ім'я та прізвище"></div>
+              <div class="field"><label for="refRole">Посада і компанія</label><input id="refRole" data-f="role" type="text" placeholder="Директор магазину «Сонце»"></div>
+              <div class="field field--wide"><label for="refContact">Як зв'язатися <small>(телефон або пошта)</small></label><input id="refContact" data-f="contact" type="text"></div>
+              <div class="field field--wide">
+                <label for="refText">Що каже про вас</label>
+                <textarea id="refText" data-f="text" rows="3" maxlength="300" data-count placeholder="Одне-два речення"></textarea>
+                <p class="field__hint"><span data-count-for="refText">0</span> з 300 символів</p>
+              </div>
+            </div>
+            <p class="field__error" data-add-error hidden>Заповніть «Хто рекомендує» і «Що каже про вас».</p>
+            <div class="add__actions">
+              <button class="btn btn--primary" type="button" data-add-save>Додати</button>
+              <button class="btn btn--ghost" type="button" data-add-cancel>Скасувати</button>
+            </div>
+          </fieldset>
+          <button class="btn btn--secondary" type="button" data-add-open>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Додати рекомендацію
+          </button>
+        </section>
+      </form>
+    </main>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/social.js"></script>
+  <script src="js/cabinet.js"></script>
+</body>
+</html>

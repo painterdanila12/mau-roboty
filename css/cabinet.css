@@ -1,0 +1,180 @@
+/* Маю роботу — вхід, реєстрація, особисті кабінети.
+   Лише змінні з style.css (теми, радіуси, відступи), власних кольорів тут немає. */
+
+/* ---------- Спільне для форм ---------- */
+.form-grid { display: grid; gap: var(--s3) var(--s4); }
+.form-grid--2 { grid-template-columns: 1fr 1fr; }
+.field--wide { grid-column: 1 / -1; }
+fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
+fieldset.field legend { font-size: .9375rem; font-weight: 600; margin: 0 0 6px 4px; padding: 0; }
+.field label small, .field legend small { font-weight: 400; color: var(--text-2); }
+.field__hint { margin: 6px 0 0 4px; font-size: .9375rem; color: var(--text-2); }
+.field__error { margin: 6px 0 0 4px; font-size: .9375rem; font-weight: 500; color: var(--danger, #d70015); }
+.field.has-error input { border-color: var(--danger, #d70015); background: var(--danger-soft, transparent); }
+.field select { appearance: none; -webkit-appearance: none; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8c99' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; background-size: 20px; padding-right: 44px; }
+.field__reveal {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  min-height: 44px; padding: 0 var(--s3); border: 0; border-radius: var(--r-pill);
+  background: transparent; color: var(--accent); font: inherit; font-size: .9375rem; font-weight: 600; cursor: pointer;
+}
+.field__reveal:hover { background: var(--accent-soft); }
+.field__control input[type=password], .field__control:has(.field__reveal) input { padding-right: 112px; }
+.btn--danger { color: var(--danger, #d70015); }
+.btn--danger:hover { background: var(--danger-soft, var(--bg-tint)); }
+.card-inset { background: var(--card-2, var(--bg-tint)); border-radius: var(--r-inner, 18px); }
+
+/* ---------- Вхід і реєстрація ---------- */
+.page-auth { background: var(--bg-tint); min-height: 100vh; }
+.auth { display: grid; place-items: start center; padding: var(--s6) var(--s3) var(--s7); }
+.auth__card { width: min(560px, 100%); padding: var(--s5); display: grid; gap: var(--s4); }
+.auth__step { font-size: .9375rem; font-weight: 600; color: var(--text-2); margin: 0; }
+.auth__title { font-family: var(--font-display); font-size: clamp(1.75rem, 4vw, 2.25rem); font-weight: 700; letter-spacing: -0.02em; padding: 0; margin: 0 0 var(--s1); }
+.auth__lead { color: var(--text-2); margin-bottom: var(--s4); }
+.auth__alt { text-align: center; color: var(--text-2); margin: 0; }
+.reg-step { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: var(--s3); }
+.reg-step[hidden] { display: none; }
+
+.type-pick { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
+.type-card { position: relative; cursor: pointer; }
+.type-card input { position: absolute; opacity: 0; pointer-events: none; }
+.type-card__body {
+  display: flex; flex-direction: column; gap: 6px; height: 100%; padding: var(--s4);
+  border: 2px solid var(--line); border-radius: var(--r-inner, 18px); background: var(--card);
+  transition: border-color var(--t) var(--ease), background-color var(--t) var(--ease), transform 120ms var(--ease);
+}
+.type-card__body svg { width: 36px; height: 36px; color: var(--accent); margin-bottom: var(--s1); }
+.type-card__body strong { font-size: 1.1875rem; }
+.type-card__body small { color: var(--text-2); font-size: .9375rem; line-height: 1.45; }
+.type-card:hover .type-card__body { border-color: var(--text-2); }
+.type-card:active .type-card__body { transform: scale(.98); }
+.type-card input:checked + .type-card__body { border-color: var(--accent); background: var(--accent-soft); }
+.type-card input:focus-visible + .type-card__body { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* ---------- Кабінет: каркас ---------- */
+.page-cab { background: var(--bg-tint); }
+.cab { display: grid; grid-template-columns: 260px 1fr; gap: var(--s5); align-items: start; padding: var(--s5) 0 var(--s7); }
+.cab__side { position: sticky; top: 88px; display: grid; gap: var(--s3); }
+.cab__main { display: grid; gap: var(--s4); min-width: 0; }
+.cab__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); flex-wrap: wrap; }
+.cab__head h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; }
+
+.me { display: flex; align-items: center; gap: var(--s2); padding: 0 var(--s1); }
+.me__text { display: grid; min-width: 0; }
+.me__text strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.me__text small { color: var(--text-2); font-size: .9375rem; }
+
+.cab__nav { display: grid; gap: 2px; }
+.cab__nav a {
+  display: flex; align-items: center; min-height: 48px; padding: 0 var(--s3);
+  border-radius: var(--r-field); color: var(--text); font-weight: 500;
+  transition: background-color var(--t) var(--ease), color var(--t) var(--ease);
+}
+.cab__nav a:hover { background: var(--card); text-decoration: none; }
+.cab__nav a.is-active { background: var(--card); color: var(--accent); font-weight: 600; box-shadow: var(--shadow); }
+.cab__logout { justify-content: flex-start; color: var(--text-2); }
+
+.save-state { margin: 0; font-size: .9375rem; color: var(--text-2); display: inline-flex; align-items: center; gap: 6px; }
+.save-state.is-ok { color: var(--success, var(--text-2)); }
+.save-state.is-ok::before { content: "✓"; font-weight: 700; }
+.save-state.is-bad { color: var(--danger, #d70015); }
+
+.welcome { padding: var(--s4); border: 2px solid var(--accent); }
+.welcome p { color: var(--text-2); margin-top: 4px; }
+
+/* Готовність анкети */
+.progress { padding: var(--s4) var(--s5); display: grid; gap: var(--s2); }
+.progress h2 { font-size: 1.25rem; font-weight: 700; }
+.bar { height: 10px; border-radius: var(--r-pill); background: var(--bg-tint); overflow: hidden; }
+.bar span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--grad, var(--accent)); transition: width 500ms var(--ease); }
+.bar.is-full span { background: var(--success, var(--accent)); }
+.progress__hint { color: var(--text-2); }
+.progress__hint a { font-weight: 600; }
+
+/* Розділи */
+.panels { display: grid; gap: var(--s4); }
+.panel { padding: var(--s5); display: grid; gap: var(--s4); scroll-margin-top: 88px; }
+.panel h2 { font-size: 1.5rem; font-weight: 700; }
+.panel__lead { color: var(--text-2); margin-top: calc(-1 * var(--s2)); }
+.panel > .btn { justify-self: start; }
+
+/* Фото / логотип */
+.photo-row { display: flex; align-items: center; gap: var(--s4); }
+.photo-row__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1); }
+.photo-row__actions .field__hint, .photo-row__actions .field__error { flex-basis: 100%; margin-left: 4px; }
+.avatar {
+  display: grid; place-items: center; flex: none; border-radius: 50%;
+  background: var(--accent-soft) center / cover no-repeat; color: var(--accent);
+  font-family: var(--font-display); font-weight: 700; overflow: hidden;
+}
+.avatar--sm { width: 48px; height: 48px; font-size: 1.125rem; }
+.avatar--lg { width: 128px; height: 128px; font-size: 2.75rem; box-shadow: var(--shadow); }
+.avatar--square { border-radius: 22%; }
+.avatar.has-photo { background-color: var(--card); }
+
+/* Резюме */
+.drop {
+  display: grid; justify-items: center; gap: 4px; padding: var(--s5) var(--s4); text-align: center; cursor: pointer;
+  border: 2px dashed var(--line); border-radius: var(--r-inner, 18px); color: var(--text-2);
+  transition: border-color var(--t) var(--ease), background-color var(--t) var(--ease);
+}
+.drop svg { width: 36px; height: 36px; color: var(--accent); margin-bottom: 4px; }
+.drop strong { color: var(--accent); font-size: 1.125rem; }
+.drop:hover, .drop.is-over { border-color: var(--accent); background: var(--accent-soft); }
+.drop[hidden] { display: none; }
+.file { display: flex; align-items: center; gap: var(--s3); padding: var(--s3); flex-wrap: wrap; }
+.file[hidden] { display: none; }
+.file__icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); flex: none; }
+.file__icon svg { width: 26px; height: 26px; }
+.file__text { display: grid; flex: 1; min-width: 160px; }
+.file__text strong { overflow-wrap: anywhere; }
+.file__text small { color: var(--text-2); font-size: .9375rem; }
+
+/* Списки: рекомендації, вакансії */
+.items { display: grid; gap: var(--s2); }
+.items:empty { display: none; }
+.item { display: flex; gap: var(--s3); padding: var(--s3) var(--s4); align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+.item__body { display: grid; gap: 4px; flex: 1; min-width: 220px; }
+.item__top { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; }
+.item__title { font-size: 1.125rem; }
+.item__meta { color: var(--text-2); font-size: .9375rem; }
+.item__salary { font-weight: 700; font-size: 1.125rem; }
+.item__quote, .item__text { margin: 4px 0; white-space: pre-line; }
+.item__quote { font-style: italic; }
+.item__actions { display: flex; gap: 4px; flex-wrap: wrap; }
+.item.is-closed .item__body { opacity: .6; }
+.badge { display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: var(--r-pill); font-size: .8125rem; font-weight: 600; background: var(--success-soft, var(--accent-soft)); color: var(--success, var(--accent)); }
+.badge--off { background: var(--bg-tint); color: var(--text-2); }
+.empty { color: var(--text-2); margin: 0; }
+.empty[hidden] { display: none; }
+
+.add { border: 0; margin: 0; padding: var(--s4); display: grid; gap: var(--s3); min-width: 0; }
+.add[hidden] { display: none; }
+.add__title { float: left; width: 100%; padding: 0; font-size: 1.1875rem; font-weight: 700; margin-bottom: var(--s1); }
+.add .field input, .add .field textarea, .add .field select { background: var(--card); }
+.add__actions { display: flex; gap: var(--s1); flex-wrap: wrap; }
+
+.empty-state { display: flex; gap: var(--s4); align-items: center; padding: var(--s4); border-radius: var(--r-inner, 18px); background: var(--card-2, var(--bg-tint)); color: var(--text-2); }
+.empty-state svg { width: 48px; height: 48px; color: var(--accent); flex: none; }
+.empty-state strong { color: var(--text); }
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 900px) {
+  .cab { grid-template-columns: 1fr; gap: var(--s3); padding-top: var(--s3); }
+  .cab__side { position: sticky; top: 64px; z-index: 5; margin: 0 calc(-1 * var(--s4)); padding: var(--s2) var(--s4);
+    background: color-mix(in srgb, var(--bg-tint) 85%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    display: flex; align-items: center; gap: var(--s1); }
+  .me { display: none; }
+  .cab__nav { display: flex; flex: 1; gap: var(--s1); overflow-x: auto; scrollbar-width: none; }
+  .cab__logout { flex: none; min-height: 44px; padding: 0 var(--s3); }
+  .cab__nav::-webkit-scrollbar { display: none; }
+  .cab__nav a { flex: none; min-height: 44px; border-radius: var(--r-pill); background: var(--card); }
+  .panel { scroll-margin-top: 140px; }
+}
+@media (max-width: 640px) {
+  .form-grid--2, .type-pick { grid-template-columns: 1fr; }
+  .panel, .progress, .auth__card { padding: var(--s4) var(--s3); }
+  .photo-row { flex-direction: column; align-items: flex-start; }
+  .empty-state { flex-direction: column; align-items: flex-start; }
+}

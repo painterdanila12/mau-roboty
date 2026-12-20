@@ -1,0 +1,95 @@
+/* Маю роботу — сторінка «Топ» (top.html). Кольори й розміри — лише змінні з style.css. */
+
+.top-hero { position: relative; isolation: isolate; padding: var(--s6) 0 var(--s5); text-align: center; }
+.top-hero::before {
+  content: ""; position: absolute; z-index: -1; inset: -10% -10% auto; height: 110%;
+  background:
+    radial-gradient(40% 45% at 30% 35%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%),
+    radial-gradient(38% 42% at 72% 30%, color-mix(in srgb, var(--success) 8%, transparent), transparent 70%);
+  filter: blur(20px); pointer-events: none;
+}
+.top-hero__inner { display: flex; flex-direction: column; align-items: center; }
+.top-hero__title { margin-top: var(--s4); font-size: clamp(2.25rem, 6vw, 3.75rem); font-weight: 800; letter-spacing: -0.035em; }
+.top-hero__lead { margin-top: var(--s2); color: var(--text-2); font-size: clamp(1.0625rem, 2vw, 1.25rem); max-width: 40ch; }
+
+.top-filter {
+  margin-top: var(--s5); width: 100%; max-width: 980px; padding: var(--s4);
+  display: grid; gap: var(--s3); grid-template-columns: 1.3fr 1fr 1fr; align-items: end; text-align: left;
+  box-shadow: var(--shadow-lg), var(--highlight);
+}
+.top-filter select {
+  appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8c99' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center; background-size: 20px;
+}
+.pay-switch { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1); border: 0; margin: 0; padding: 0; }
+.pay-switch legend { float: left; margin-right: var(--s2); font-size: .9375rem; font-weight: 600; }
+
+/* Три вкладки: Вакансії / Фахівці / Роботодавці */
+.segmented--3 { grid-template-columns: repeat(3, 1fr); width: min(560px, 100%); }
+.segmented--3 .segmented__thumb { width: calc((100% - 8px) / 3); }
+.segmented--3[data-active="employer"] .segmented__thumb { transform: translateX(100%); }
+.segmented--3[data-active="companies"] .segmented__thumb { transform: translateX(200%); }
+
+.top-body { padding: var(--s4) 0 var(--s7); }
+.top-body__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s2) var(--s4); margin-bottom: var(--s4); }
+.top-count { color: var(--text-2); font-size: 1rem; max-width: 60ch; }
+
+.rules { font-size: 1rem; }
+.rules summary { cursor: pointer; color: var(--accent); font-weight: 600; list-style: none; min-height: 44px; display: inline-flex; align-items: center; }
+.rules summary::-webkit-details-marker { display: none; }
+.rules summary::after { content: "›"; margin-left: 6px; transition: transform var(--t) var(--ease); }
+.rules[open] summary::after { transform: rotate(90deg); }
+.rules ul { margin-top: var(--s1); padding: var(--s3) var(--s4); border-radius: var(--r-inner); background: var(--bg-tint); max-width: 520px; }
+.rules li { position: relative; padding-left: 22px; color: var(--text-2); }
+.rules li + li { margin-top: 6px; }
+.rules li::before { content: ""; position: absolute; left: 4px; top: .65em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+
+.top-list { display: grid; gap: var(--s3); }
+.top-item { display: grid; grid-template-columns: auto 1fr auto; gap: var(--s4); align-items: center; padding: var(--s4); }
+.rank {
+  display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px;
+  font-family: var(--font-display); font-size: 1.375rem; font-weight: 700; color: var(--accent);
+  background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent-line);
+}
+.top-item:nth-child(-n+3) .rank { background: var(--text); color: var(--bg); box-shadow: none; } /* як головні кнопки: темне в світлій темі, світле в темній */
+.top-item h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+.who { margin-top: 2px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-weight: 500; }
+.meta { margin-top: 2px; color: var(--text-2); font-size: 1rem; }
+
+.verified { display: inline-flex; align-items: center; gap: 4px; font-size: .875rem; font-weight: 600; color: var(--success); }
+.verified svg { width: 18px; height: 18px; stroke-width: 1.8; fill: var(--success-soft); }
+
+.socs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--s2); }
+.soc {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: var(--r-pill);
+  font-size: .875rem; font-weight: 600; color: var(--text); background: var(--bg-tint); box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.soc:hover { text-decoration: none; background: var(--accent-soft); color: var(--accent); }
+
+.top-item__side { display: flex; flex-direction: column; align-items: flex-end; gap: var(--s2); text-align: right; }
+.pay strong { display: block; color: var(--success); font-family: var(--font-display); font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+.pay small { display: block; color: var(--text-2); font-size: .875rem; }
+
+.co-bar { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+.btn--sm { min-height: 40px; padding: 0 var(--s3); font-size: .9375rem; }
+.co-jobs { margin-top: var(--s1); color: var(--text-2); font-size: 1rem; }
+
+.top-empty { padding: var(--s6) var(--s4); text-align: center; }
+.top-empty h3 { font-size: 1.375rem; }
+.top-empty p { margin: var(--s1) 0 var(--s4); color: var(--text-2); }
+
+@media (max-width: 860px) {
+  .top-filter { grid-template-columns: 1fr 1fr; padding: var(--s4) var(--s3); }
+  .top-filter .field:first-child { grid-column: 1 / -1; }
+  .top-item { grid-template-columns: auto 1fr; }
+  .top-item__side { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; text-align: left; }
+}
+@media (max-width: 520px) {
+  .top-filter { grid-template-columns: 1fr; }
+  .top-item { gap: var(--s3); padding: var(--s3); }
+  .rank { width: 44px; height: 44px; font-size: 1.125rem; border-radius: 14px; }
+  .top-item__side { flex-direction: column; align-items: stretch; }
+  .top-item__side .btn { width: 100%; }
+  .pay-switch legend { width: 100%; margin-bottom: 4px; }
+}

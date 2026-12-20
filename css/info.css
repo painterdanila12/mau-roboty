@@ -1,0 +1,200 @@
+/* Маю роботу — інформаційні блоки головної: про сервіс, принцип роботи, безкоштовність,
+   верифікація, Кредит довіри, безпека, питання, SEO-текст, великий підвал.
+   Лише змінні з style.css, власних кольорів тут немає (крім відтінку --h для значків). */
+
+.wrap--narrow { width: min(820px, 100% - 2 * var(--s4)); }
+.info-lead {
+  max-width: 60ch; margin: calc(-1 * var(--s2)) 0 var(--s5);
+  color: var(--text-2); font-size: clamp(1.0625rem, 1.8vw, 1.1875rem);
+}
+
+/* --- Значок-бейдж «Перевірено» (використовується і в картках) --- */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px; vertical-align: 2px;
+  padding: 2px 10px 2px 6px; border-radius: var(--r-pill);
+  font-size: .875rem; font-weight: 600; line-height: 1.5; white-space: nowrap;
+}
+.badge svg { width: 16px; height: 16px; stroke-width: 2.6; }
+.badge--ok { background: var(--success-soft); color: var(--success); }
+.badge--new { background: var(--accent-soft); color: var(--accent); }
+
+/* --- Значки (як .tile__icon у v3: спокійна підкладка, без відтінків) --- */
+.duo__icon, .check__icon {
+  display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 14px;
+  color: var(--text); background: var(--bg-tint);
+}
+.duo__icon svg, .check__icon svg { width: 24px; height: 24px; }
+
+/* --- 7.1 Факти --- */
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s3); }
+.fact { display: flex; flex-direction: column; gap: 6px; padding: var(--s4); }
+.fact__num { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; }
+.fact span { color: var(--text-2); font-size: 1rem; }
+
+/* --- 7.2 Принцип роботи --- */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
+.duo__col { padding: var(--s5); }
+.duo__title { display: flex; align-items: center; gap: var(--s2); font-size: 1.375rem; font-weight: 700; margin-bottom: var(--s4); }
+.flow { counter-reset: flow; display: grid; gap: var(--s3); }
+.flow li { counter-increment: flow; position: relative; padding-left: 48px; color: var(--text-2); }
+.flow li::before {
+  content: counter(flow); position: absolute; left: 0; top: 0;
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: .9375rem;
+}
+.flow li:not(:last-child)::after { /* тонка лінія між кроками */
+  content: ""; position: absolute; left: 15.5px; top: 38px; bottom: calc(-1 * var(--s3) + 6px); width: 1px; background: var(--accent-line);
+}
+.flow strong { color: var(--text); }
+
+/* --- 7.3 Безкоштовно --- */
+.free { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
+.free__col { padding: var(--s5); }
+.free__title { font-size: 1.375rem; font-weight: 700; margin-bottom: var(--s3); }
+.ticks { display: grid; gap: var(--s2); }
+.ticks li { position: relative; padding-left: 36px; }
+.ticks li::before {
+  content: ""; position: absolute; left: 0; top: .1em; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--success-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f8a4c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 16px no-repeat;
+}
+.ticks--no li { color: var(--text-2); }
+.ticks--no li::before {
+  background: var(--danger-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d70015' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+.free__note { margin-top: var(--s4); padding-top: var(--s3); border-top: 1px solid var(--hairline); font-size: 1rem; color: var(--text-2); }
+
+/* --- 7.4 Верифікація --- */
+.checks { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s3); }
+.check { padding: var(--s4); display: flex; flex-direction: column; gap: var(--s1); }
+.check__icon { margin-bottom: var(--s1); }
+.check h3 { font-size: 1.1875rem; font-weight: 700; }
+.check p { color: var(--text-2); font-size: 1rem; }
+.card-flat { border-radius: var(--r-inner); background: var(--bg-tint); box-shadow: inset 0 0 0 1px var(--hairline); }
+.verify-seeker { display: flex; gap: var(--s3); align-items: flex-start; margin-top: var(--s4); padding: var(--s4); }
+.verify-seeker svg { flex: none; width: 28px; height: 28px; color: var(--accent); margin-top: 2px; }
+.verify-seeker p { color: var(--text-2); }
+.verify-seeker strong { color: var(--text); }
+
+/* --- 7.5 Кредит довіри --- */
+.trust { display: grid; grid-template-columns: minmax(300px, 400px) 1fr; gap: var(--s5); align-items: start; }
+.trust-card { position: relative; margin: 0; padding: var(--s5) var(--s4) var(--s4); }
+.trust-card__tag {
+  position: absolute; top: var(--s3); right: var(--s3);
+  padding: 2px 10px; border-radius: var(--r-pill); background: var(--bg-tint);
+  font-size: .8125rem; font-weight: 600; color: var(--text-2);
+}
+.trust-card__head { display: flex; align-items: center; gap: var(--s2); }
+.trust-card__head strong { display: block; font-size: 1.1875rem; margin-bottom: 2px; }
+.trust-card__score { display: flex; align-items: center; gap: var(--s3); margin: var(--s4) 0; padding: var(--s3); border-radius: var(--r-inner); background: var(--card-2); }
+.trust-card__level { display: block; font-size: 1.25rem; }
+.trust-card__sub { color: var(--text-2); font-size: .9375rem; }
+.trust-card__stats { display: grid; gap: 0; margin: 0; }
+.trust-card__stats div { display: flex; justify-content: space-between; gap: var(--s2); padding: 10px 4px; border-bottom: 1px solid var(--hairline); }
+.trust-card__stats div:last-child { border-bottom: 0; }
+.trust-card__stats dt { color: var(--text-2); font-size: 1rem; }
+.trust-card__stats dd { margin: 0; font-weight: 700; }
+
+/* Кільце оцінки: --v від 0 до 100 */
+.ring {
+  --v: 0;
+  flex: none; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%;
+  background:
+    radial-gradient(closest-side, var(--card-2) 78%, transparent 79%),
+    conic-gradient(var(--accent) calc(var(--v) * 1%), var(--line) 0);
+}
+.ring span { font-family: var(--font-display); font-size: 1.625rem; font-weight: 800; letter-spacing: -0.03em; }
+
+.trust-how__title { font-size: 1.375rem; font-weight: 700; margin-bottom: var(--s3); }
+.weights { display: grid; gap: var(--s3); }
+.weights li { --w: 0; display: grid; gap: 6px; }
+.weights__row { display: flex; justify-content: space-between; gap: var(--s2); font-weight: 600; }
+.weights__row b { color: var(--accent); white-space: nowrap; }
+.weights__bar { height: 8px; border-radius: var(--r-pill); background: var(--line); overflow: hidden; }
+.weights__bar::before { content: ""; display: block; height: 100%; width: calc(var(--w) / 35 * 100%); border-radius: inherit; background: var(--accent); }
+.weights small { color: var(--text-2); font-size: .9375rem; line-height: 1.45; }
+.trust-how__minus { margin-top: var(--s4); padding: var(--s3) var(--s4); border-radius: var(--r-inner); background: var(--danger-soft); font-size: 1rem; }
+.trust-how__minus strong { color: var(--danger); }
+
+.levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s3); margin-top: var(--s6); }
+/* Рівні: смужка зверху густішає від «Новий» до «Бездоганний» (--o з розмітки) */
+.levels li {
+  --o: 25;
+  display: flex; flex-direction: column; gap: 2px; padding: var(--s3) var(--s4);
+  border-radius: var(--r-inner); background: var(--card); box-shadow: var(--shadow);
+  border-top: 4px solid color-mix(in srgb, var(--accent) calc(var(--o) * 1%), var(--line));
+}
+.levels b { font-size: .9375rem; color: var(--text-2); }
+.levels span { font-weight: 700; font-size: 1.1875rem; }
+.levels small { color: var(--text-2); font-size: .9375rem; line-height: 1.45; }
+
+.rules { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2) var(--s5); margin-top: var(--s5); }
+.rules li { color: var(--text-2); }
+.rules strong { color: var(--text); }
+
+/* --- 7.6 Безпека --- */
+.flags { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s3); }
+.flag { padding: var(--s4); display: flex; flex-direction: column; gap: var(--s1); }
+.flag__icon {
+  display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: var(--s1); border-radius: 14px;
+  background: var(--danger-soft); color: var(--danger); font-weight: 800; font-size: 1.375rem;
+}
+.flag__icon svg { width: 24px; height: 24px; }
+.flag h3 { font-size: 1.1875rem; font-weight: 700; }
+.flag p { color: var(--text-2); font-size: 1rem; }
+
+/* --- 7.7 Питання --- */
+.faq { display: grid; gap: var(--s2); }
+.faq__item { border-radius: var(--r-inner); }
+.faq__item summary {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s3);
+  min-height: 64px; padding: var(--s3) var(--s4); cursor: pointer; list-style: none;
+  font-weight: 600; font-size: 1.125rem;
+}
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after {
+  content: ""; flex: none; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--bg-tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8c99' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") center / 18px no-repeat;
+  transition: transform var(--t) var(--ease);
+}
+.faq__item[open] summary::after { transform: rotate(180deg); }
+.faq__item summary:focus-visible { border-radius: var(--r-inner); }
+.faq__item p { padding: 0 var(--s4) var(--s4); color: var(--text-2); max-width: 68ch; }
+
+/* --- 7.8 SEO-текст і перелінковка (спокійно, дрібніше, без карток) --- */
+.seo { padding-top: var(--s6); }
+.seo__title { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: var(--s3); }
+.seo__text { columns: 2 340px; column-gap: var(--s5); color: var(--text-2); font-size: 1rem; }
+.seo__text p { margin-bottom: var(--s2); break-inside: avoid; }
+.seo__links { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); margin-top: var(--s5); padding-top: var(--s5); border-top: 1px solid var(--hairline); }
+.seo__links h3 { font-size: 1rem; font-weight: 700; margin-bottom: var(--s2); }
+.seo__links ul { display: grid; gap: 2px; }
+.seo__links a { display: inline-block; padding: 4px 0; color: var(--text-2); font-size: 1rem; }
+.seo__links a:hover { color: var(--accent); }
+
+/* --- Великий підвал --- */
+.footer--big { padding: var(--s6) 0 var(--s4); background: var(--bg-tint); }
+.footer__cols { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: var(--s5); }
+.footer__brand p { margin-top: var(--s2); max-width: 34ch; font-size: 1rem; }
+.footer--big h2 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: var(--s2); letter-spacing: 0; }
+.footer--big ul { display: grid; gap: 2px; }
+.footer--big ul a { display: inline-block; padding: 4px 0; }
+.footer__bottom { margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid var(--hairline); font-size: .9375rem; }
+
+/* --- Адаптив --- */
+@media (max-width: 980px) {
+  .facts, .checks, .flags, .levels { grid-template-columns: 1fr 1fr; }
+  .trust { grid-template-columns: 1fr; }
+  .trust-card { max-width: 460px; width: 100%; margin-inline: auto; }
+  .footer__cols { grid-template-columns: 1fr 1fr; }
+  .footer__brand { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .duo, .free, .rules { grid-template-columns: 1fr; }
+  .seo__links { grid-template-columns: 1fr 1fr; }
+  .info-lead { text-align: left; }
+}
+@media (max-width: 520px) {
+  .facts, .checks, .flags, .levels { grid-template-columns: 1fr; }
+  .duo__col, .free__col { padding: var(--s4); }
+  .seo__links, .footer__cols { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,100 @@
+/* Маю роботу — заглушки й стани. Спільні для всіх сторінок, лише змінні з style.css.
+   Усі типи разом можна побачити на placeholders.html.
+
+   1. .state            — порожній стан / помилка / «скоро» / немає зв'язку (значок, заголовок, текст, кнопки)
+   2. .skeleton         — «кістяк» під час завантаження (сірі смуги з м'яким переливом)
+   3. .ph-avatar/.ph-logo — ініціали замість фото людини чи логотипа компанії (відтінок з --h, щоб різні люди відрізнялися)
+   4. .notice           — смужка-повідомлення: info / warn / ok / soon
+   5. .stub-page        — ціла сторінка-заглушка (404, «сторінка готується») */
+
+/* ---------- 1. Стан: порожньо, помилка, скоро ---------- */
+.state {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--s2);
+  padding: var(--s6) var(--s4); border-radius: var(--r-card);
+  background: var(--card-2); box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.state__icon {
+  display: grid; place-items: center; width: 72px; height: 72px; margin-bottom: var(--s1); border-radius: 22px;
+  background: var(--accent-soft); color: var(--accent);
+}
+.state__icon svg { width: 34px; height: 34px; }
+.state__title { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; }
+.state__text { color: var(--text-2); max-width: 44ch; }
+.state__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s1); margin-top: var(--s2); }
+.state--error .state__icon { background: var(--danger-soft); color: var(--danger); }
+.state--ok .state__icon { background: var(--success-soft); color: var(--success); }
+.state--soon .state__icon { background: var(--ink); color: var(--on-accent); }
+.state--compact { flex-direction: row; text-align: left; padding: var(--s4); gap: var(--s3); }
+.state--compact .state__icon { width: 56px; height: 56px; margin: 0; flex: none; border-radius: 16px; }
+.state--compact .state__actions { margin: 0 0 0 auto; }
+@media (max-width: 600px) {
+  .state--compact { flex-direction: column; align-items: flex-start; }
+  .state--compact .state__actions { margin: 0; }
+}
+
+/* ---------- 2. Кістяк завантаження ---------- */
+.skeleton {
+  display: block; height: 1em; border-radius: 8px;
+  background:
+    linear-gradient(90deg, transparent 0, light-dark(rgba(255,255,255,.7), rgba(255,255,255,.06)) 50%, transparent 100%) -150% 0 / 60% 100% no-repeat,
+    var(--line);
+  animation: skeleton 1.4s ease-in-out infinite;
+}
+.skeleton--title { height: 1.5em; width: 60%; }
+.skeleton--line  { width: 100%; }
+.skeleton--short { width: 40%; }
+.skeleton--pill  { height: 32px; width: 110px; border-radius: var(--r-pill); }
+.skeleton--circle { width: 56px; height: 56px; border-radius: 50%; flex: none; }
+.skeleton--block { height: 140px; border-radius: var(--r-inner); }
+@keyframes skeleton { to { background-position: 250% 0, 0 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+
+/* Готова картка-кістяк вакансії */
+.skel-card { display: grid; gap: var(--s2); padding: var(--s4); border-radius: var(--r-inner); background: var(--card); box-shadow: var(--shadow); }
+.skel-card__head { display: flex; gap: var(--s2); align-items: center; }
+.skel-card__head > div { flex: 1; display: grid; gap: 8px; }
+.skel-card__tags { display: flex; gap: var(--s1); }
+
+/* ---------- 3. Ініціали замість фото / логотипа ---------- */
+.ph-avatar, .ph-logo {
+  --h: 230;
+  display: grid; place-items: center; flex: none; width: 52px; height: 52px;
+  font-weight: 700; font-size: 1.125rem; letter-spacing: -0.01em; text-transform: uppercase;
+  color: light-dark(hsl(var(--h) 45% 32%), hsl(var(--h) 60% 78%));
+  background: light-dark(hsl(var(--h) 40% 93%), hsl(var(--h) 20% 18%));
+}
+.ph-avatar { border-radius: 50%; }
+.ph-logo { border-radius: 14px; }
+.ph-avatar--lg, .ph-logo--lg { width: 96px; height: 96px; font-size: 2rem; }
+.ph-logo--lg { border-radius: 26px; }
+
+/* ---------- 4. Повідомлення-смужка ---------- */
+.notice {
+  display: flex; gap: var(--s2); align-items: flex-start;
+  padding: var(--s3) var(--s4); border-radius: var(--r-inner);
+  background: var(--accent-soft); color: var(--text); font-size: 1rem;
+}
+.notice svg { flex: none; width: 24px; height: 24px; margin-top: 1px; color: var(--accent); }
+.notice strong { font-weight: 700; }
+.notice--warn { background: light-dark(#fff6e5, #33270f); }
+.notice--warn svg { color: light-dark(#a15c00, #ffc56b); }
+.notice--ok { background: var(--success-soft); }
+.notice--ok svg { color: var(--success); }
+.notice--error { background: var(--danger-soft); }
+.notice--error svg { color: var(--danger); }
+
+/* ---------- 5. Ціла сторінка-заглушка ---------- */
+.stub-page { min-height: 100vh; display: flex; flex-direction: column; }
+.stub-page main { flex: 1; display: grid; place-items: center; padding: var(--s6) 0 var(--s7); }
+.stub { width: min(640px, 100% - 2 * var(--s4)); text-align: center; display: grid; justify-items: center; gap: var(--s3); }
+.stub__code { font-family: var(--font-display); font-size: clamp(5rem, 18vw, 9rem); font-weight: 700; letter-spacing: -0.06em; line-height: .9; color: var(--text); }
+.stub__code span { color: var(--accent); }
+.stub__title { font-size: clamp(1.75rem, 4.5vw, 2.5rem); font-weight: 700; letter-spacing: -0.03em; }
+.stub__text { color: var(--text-2); max-width: 46ch; font-size: 1.125rem; }
+.stub__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s1); margin-top: var(--s2); }
+.stub__list { width: 100%; margin-top: var(--s3); text-align: left; display: grid; gap: var(--s2); padding: var(--s4); border-radius: var(--r-card); background: var(--card); box-shadow: var(--shadow); }
+.stub__list h2 { font-size: 1.125rem; font-weight: 700; }
+.stub__list li { position: relative; padding-left: 28px; color: var(--text-2); }
+.stub__list li::before { content: ""; position: absolute; left: 6px; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.stub-footer { padding: var(--s4) 0; border-top: 1px solid var(--hairline); color: var(--text-2); font-size: .9375rem; text-align: center; }
+.stub-footer a { color: var(--text-2); margin: 0 var(--s1); }

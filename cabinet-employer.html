@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кабінет роботодавця — Маю роботу</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="js/theme.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/i18n-dict.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/cabinet.css">
+</head>
+<body class="page-cab" data-cabinet="employer">
+  <a class="skip" href="#content">Перейти до кабінету</a>
+  <header class="header">
+    <div class="wrap header__row">
+      <a class="logo" href="index.html" aria-label="Маю роботу, на головну">
+        <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span class="logo__text">Маю роботу</span>
+      </a>
+      <div class="header__actions">
+        <a class="btn btn--ghost header__top" href="top.html">Топ</a>
+        <button class="btn btn--ghost btn--icon theme-toggle" id="themeToggle" type="button" aria-pressed="false" title="Темна тема">
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>
+          <span class="visually-hidden">Змінити тему</span>
+        </button>
+        <button class="btn btn--ghost btn--icon" id="textSize" type="button" aria-pressed="false" title="Більший текст">
+          <span aria-hidden="true" class="aa">A<small>A</small></span><span class="visually-hidden">Збільшити текст</span>
+        </button>
+        <a class="btn btn--secondary" href="index.html#search">Шукати людей</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap cab">
+    <aside class="cab__side">
+      <div class="me">
+        <span class="avatar avatar--sm avatar--square" data-photo-view><span data-initials></span></span>
+        <div class="me__text"><strong data-me-name></strong><small>Роботодавець</small></div>
+      </div>
+      <nav class="cab__nav" aria-label="Розділи кабінету">
+        <a href="#s-company" class="is-active">Компанія</a>
+        <a href="#s-contacts">Контакти</a>
+        <a href="#s-vacancies">Вакансії</a>
+        <a href="#s-candidates">Кандидати</a>
+      </nav>
+      <button class="btn btn--ghost cab__logout" type="button" data-logout>Вийти</button>
+    </aside>
+
+    <main class="cab__main" id="content">
+      <div class="cab__head">
+        <h1>Кабінет компанії</h1>
+        <p class="save-state" data-save-state role="status" aria-live="polite">Усе зберігається само</p>
+      </div>
+
+      <div class="welcome card" data-welcome hidden>
+        <strong>Кабінет компанії створено!</strong>
+        <p>Розкажіть про компанію й додайте першу вакансію. Кнопки «Зберегти» немає: усе зберігається, щойно ви пишете.</p>
+      </div>
+
+      <section class="card progress" aria-labelledby="progTitle">
+        <div class="progress__top">
+          <h2 id="progTitle">Профіль компанії готовий на <span data-progress-num>0</span>%</h2>
+        </div>
+        <div class="bar" role="progressbar" aria-labelledby="progTitle" aria-valuemin="0" aria-valuemax="100" data-progress-bar><span></span></div>
+        <p class="progress__hint" data-progress-hint></p>
+      </section>
+
+      <form id="profile" class="panels" novalidate autocomplete="on">
+        <!-- 1. Компанія -->
+        <section class="card panel" id="s-company" aria-labelledby="h-company">
+          <h2 id="h-company">Компанія</h2>
+          <div class="photo-row">
+            <span class="avatar avatar--lg avatar--square" data-photo-view><span data-initials></span></span>
+            <div class="photo-row__actions">
+              <label class="btn btn--secondary" for="photoInput">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9.5" cy="9.5" r="1.5"/><path d="M20 15l-4.5-4.5L6 20"/></svg>
+                <span data-photo-label>Додати логотип</span>
+              </label>
+              <input id="photoInput" type="file" accept="image/*" class="visually-hidden" data-photo-input>
+              <button class="btn btn--ghost" type="button" data-photo-remove hidden>Прибрати</button>
+              <p class="field__hint">Квадратне зображення, PNG або JPG.</p>
+              <p class="field__error" data-photo-error hidden></p>
+            </div>
+          </div>
+          <div class="form-grid form-grid--2">
+            <div class="field">
+              <label for="company">Назва компанії</label>
+              <input id="company" name="company" type="text" autocomplete="organization">
+            </div>
+            <div class="field">
+              <label for="industry">Сфера</label>
+              <select id="industry" name="industry">
+                <option value="">Оберіть</option>
+                <option value="Торгівля">Торгівля</option>
+                <option value="Будівництво">Будівництво</option>
+                <option value="Транспорт і логістика">Транспорт і логістика</option>
+                <option value="Кафе й ресторани">Кафе й ресторани</option>
+                <option value="Офіс та IT">Офіс та IT</option>
+                <option value="Медицина й догляд">Медицина й догляд</option>
+                <option value="Виробництво">Виробництво</option>
+                <option value="Інше">Інше</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="city">Місто</label>
+              <input id="city" name="city" type="text" list="cities">
+              <datalist id="cities"><option value="Київ"><option value="Львів"><option value="Одеса"><option value="Дніпро"><option value="Харків"></datalist>
+            </div>
+            <div class="field">
+              <label for="site">Сайт <small>(якщо є)</small></label>
+              <input id="site" name="site" type="url" inputmode="url" placeholder="https://">
+            </div>
+            <div class="field field--wide">
+              <label for="about">Про компанію</label>
+              <textarea id="about" name="about" rows="4" maxlength="600" data-count placeholder="Чим займаєтесь, скільки людей у команді, чому у вас добре працювати"></textarea>
+              <p class="field__hint"><span data-count-for="about">0</span> з 600 символів</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Контакти -->
+        <section class="card panel" id="s-contacts" aria-labelledby="h-contacts">
+          <h2 id="h-contacts">Контакти для кандидатів</h2>
+          <div class="form-grid form-grid--2">
+            <div class="field field--wide">
+              <label for="contact">Контактна особа</label>
+              <input id="contact" name="contact" type="text" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="phone">Телефон</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+380">
+            </div>
+            <div class="field">
+              <label for="email">Пошта</label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email">
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Вакансії -->
+        <section class="card panel" id="s-vacancies" aria-labelledby="h-vac" data-list="vacancies" data-max="20">
+          <h2 id="h-vac">Вакансії</h2>
+          <ul class="items" data-items></ul>
+          <p class="empty" data-empty>Ще немає вакансій. Перша займе 3 хвилини.</p>
+
+          <fieldset class="add card-inset" data-add-form hidden>
+            <legend class="add__title">Нова вакансія</legend>
+            <div class="form-grid form-grid--2">
+              <div class="field field--wide"><label for="vTitle">Посада</label><input id="vTitle" data-f="title" type="text" placeholder="Наприклад, касир"></div>
+              <div class="field"><label for="vFrom">Зарплата від, грн</label><input id="vFrom" data-f="from" type="text" inputmode="numeric" data-money placeholder="15 000"></div>
+              <div class="field"><label for="vTo">до, грн <small>(необов'язково)</small></label><input id="vTo" data-f="to" type="text" inputmode="numeric" data-money placeholder="22 000"></div>
+              <div class="field"><label for="vCity">Місто</label><input id="vCity" data-f="city" type="text" list="cities"></div>
+              <div class="field">
+                <label for="vSchedule">Графік</label>
+                <select id="vSchedule" data-f="schedule">
+                  <option value="Повний день">Повний день</option><option value="Неповний день">Неповний день</option><option value="Змінний">Змінний</option><option value="Віддалено">Віддалено</option>
+                </select>
+              </div>
+              <div class="field field--wide">
+                <label for="vText">Що робити і що потрібно</label>
+                <textarea id="vText" data-f="text" rows="4" maxlength="800" data-count placeholder="Обов'язки, вимоги, що пропонуєте — коротко, по пунктах"></textarea>
+                <p class="field__hint"><span data-count-for="vText">0</span> з 800 символів</p>
+              </div>
+            </div>
+            <p class="field__error" data-add-error hidden>Вкажіть посаду й зарплату — без зарплати відгукуються вдвічі рідше.</p>
+            <div class="add__actions">
+              <button class="btn btn--primary" type="button" data-add-save>Опублікувати</button>
+              <button class="btn btn--ghost" type="button" data-add-cancel>Скасувати</button>
+            </div>
+          </fieldset>
+          <button class="btn btn--primary" type="button" data-add-open>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Нова вакансія
+          </button>
+        </section>
+
+        <!-- 4. Кандидати -->
+        <section class="card panel" id="s-candidates" aria-labelledby="h-cand">
+          <h2 id="h-cand">Кандидати</h2>
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 016 4.8"/></svg>
+            <p><strong>Тут з'являться люди, які відгукнулися.</strong><br>Ви побачите їхнє фото, анкету, резюме й рекомендації в одному місці.</p>
+          </div>
+        </section>
+      </form>
+    </main>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/social.js"></script>
+  <script src="js/cabinet.js"></script>
+</body>
+</html>

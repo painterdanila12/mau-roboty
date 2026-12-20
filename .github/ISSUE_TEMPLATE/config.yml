@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Вразливість у безпеці
+    url: https://github.com/
+    about: Не пишіть публічно — див. SECURITY.md (вкладка Security → Report a vulnerability).
