@@ -1,12 +1,12 @@
 /* Маю роботу — спільні стилі (дизайн v4, 2026-12-21)
-   Опора — jetbrains.com: майже чорна основа, сміливі кольори, великі заголовки, моноширинні мітки.
+   Опора — jetbrains.com: майже чорна основа, сміливі кольори, великі заголовки.
    Дві теми з одного набору змінних: light-dark(світла, темна).
    Тема — як у системі або вибір кнопкою #themeToggle (js/theme.js → html[data-theme]).
 
    Шрифти (Google Fonts, OFL; підключаються в <head> кожної сторінки):
      Geologica      — заголовки        → var(--font-display)
      Golos Text     — текст і форми    → var(--font)
-     JetBrains Mono — мітки, цифри, зарплати → var(--font-mono)
+     Golos Text     — мітки, цифри, зарплати → var(--font-mono) (моноширинний не використовуємо)
 
    Кольори напрямків (--c1…--c6) — яскраві плашки з ТЕМНИМ текстом (--ink-fix), контраст ≥ 6:1.
    Не повертати: зелені крапки-розділювачі, градієнтний текст, «сяйво», фіалкові градієнти на все.
@@ -29,12 +29,12 @@
   --text-3:    light-dark(#76767a, #8c8c8e);
 
   /* Шість кольорів сайту. На них — лише темний текст --ink-fix (однаковий в обох темах) */
-  --c1: #ff6553;   /* корал   — торгівля */
-  --c2: #fdb60d;   /* жовтий  — будівництво */
-  --c3: #4ca6ff;   /* блакитний — транспорт */
-  --c4: #ff77b8;   /* рожевий — кафе й ресторани */
-  --c5: #9c8cff;   /* бузковий — офіс та IT */
-  --c6: #2ec4b6;   /* бірюза  — медицина й догляд */
+  --c1: #ffa494;   /* корал   — торгівля */
+  --c2: #ffd66b;   /* жовтий  — будівництво */
+  --c3: #8cc4ff;   /* блакитний — транспорт */
+  --c4: #ffa8d2;   /* рожевий — кафе й ресторани */
+  --c5: #bdb3ff;   /* бузковий — офіс та IT */
+  --c6: #7fd9cf;   /* бірюза  — медицина й догляд */
   --ink-fix: #19191c;
 
   /* Взаємодія: посилання, фокус, вибране */
@@ -74,7 +74,7 @@
   /* Шрифти */
   --font: "Golos Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-display: "Geologica", "Golos Text", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-mono: "Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* було JetBrains Mono — прибрано на прохання власника */
 
   --ease: cubic-bezier(.25,.1,.25,1);
   --spring: cubic-bezier(.3,.7,.2,1.05);
@@ -126,7 +126,7 @@ svg { stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round
 
 /* Скруглення Apple (супереліпс) — де браузер уміє */
 @supports (corner-shape: squircle) {
-  .card, .tile, .cta, .steps, .hero__preview, .vcard, .search { corner-shape: squircle; }
+  .card, .tile, .cta, .steps, .vcard, .search { corner-shape: squircle; }
   :root { --r-card: 40px; --r-inner: 26px; }
 }
 
@@ -178,28 +178,23 @@ svg { stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round
 .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; letter-spacing: -0.04em; }
 .logo:hover { text-decoration: none; }
 .logo__text { white-space: nowrap; }
-/* Знак: чотири кольори напрямків і темна галочка */
-.logo__mark {
-  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
-  color: var(--ink-fix);
-  background: conic-gradient(from 0deg at 50% 50%, var(--c2) 0 25%, var(--c3) 0 50%, var(--c5) 0 75%, var(--c1) 0);
-}
-.logo__mark svg { stroke-width: 3.2; }
+/* Знак: «нескінченність» із крапкою (img/logo.svg). Темно-синій у світлій темі, білий у темній */
+.logo__mark { display: inline-flex; align-items: center; color: light-dark(#1F2A4F, #ffffff); }
+.logo__mark svg { display: block; width: 40px; height: auto; fill: currentColor; stroke: none; }
 
 /* ---------- Головний блок ---------- */
 /* Текст ліворуч, темна «вітрина» з кольоровими вакансіями праворуч, пошук на всю ширину */
 .hero { padding: var(--s6) 0 var(--s6); }
 .hero__inner {
   display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
-  grid-template-areas: "seg prev" "title prev" "lead prev" "search search" "toast toast" "rand rand";
+  grid-template-areas: "seg ." "title ." "lead ." "search search" "toast toast" "rand rand";
   grid-template-rows: auto auto 1fr auto auto auto;
   column-gap: var(--s6); align-items: start;
 }
 .hero .segmented { grid-area: seg; }
 .hero__title { grid-area: title; font-size: clamp(2.75rem, 6.4vw, 5.25rem); font-weight: 800; margin-top: var(--s5); letter-spacing: -0.045em; line-height: .98; }
 .hero__lead { grid-area: lead; margin-top: var(--s4); font-size: clamp(1.125rem, 1.9vw, 1.375rem); color: var(--text-2); max-width: 34ch; }
-.hero__preview { grid-area: prev; }
-.search { grid-area: search; }
+.search-slot { grid-area: search; margin-top: var(--s6); }
 .hero .toast { grid-area: toast; }
 .hero .random-open { grid-area: rand; justify-self: start; }
 
@@ -224,13 +219,50 @@ svg { stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round
   transition: transform 320ms var(--spring);
 }
 .segmented[data-active="employer"] .segmented__thumb { transform: translateX(100%); }
-
-/* Вітрина: темна плашка з кольоровими картками вакансій */
-.hero__preview {
-  position: relative; padding: 20px;
-  border-radius: var(--r-card);
-  background: light-dark(#19191c, #27282c); color: #ffffff;
+/* Головна: повзунок трохи відступає від краю, а весь перемикач обведено градієнтом у тонах фону
+   (бузковий --c5 → блакитний --c3), щоб було видно, що це перемикач (рішення власника 2026-12-21).
+   Відступ однаковий з усіх боків (6 px), а не scale: .95 — той давав зверху 5 px, а збоку 9 px, і повзунок виглядав кривим.
+   Скруглення повзунка = скруглення рамки − відступ, щоб кути йшли паралельно. */
+.hero .segmented { box-shadow: none; padding: 6px; }
+.hero .segmented__thumb { top: 6px; bottom: 6px; left: 6px; width: calc(50% - 6px); border-radius: 8px; }
+.hero .segmented::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: linear-gradient(100deg, var(--c5), var(--c3));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
 }
+/* Підказка-пальчик: показує на другу роль, кінчик пальця — у правій (або лівій) половині перемикача */
+.seg-hint {
+  position: absolute; z-index: 2; top: 58%; left: calc(75% - 13px);
+  width: 40px; height: 40px; pointer-events: none;
+  fill: #fff; stroke: var(--ink-fix); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / .18));
+  animation: seg-tap 1.1s var(--ease) infinite;
+  transition: opacity 300ms var(--ease);
+}
+.segmented[data-active="employer"] .seg-hint { left: calc(25% - 13px); }
+.seg-hint.is-gone { opacity: 0; }
+@keyframes seg-tap { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-6px); } 60% { transform: translateY(1px) scale(.94); } }
+
+/* Фон головного блоку — ілюстрація img/hero-cards.jpg (рішення власника 2026-12-21), для роботодавця — img/hero-materials.jpg.
+   Блок завжди в темній схемі (усі light-dark() усередині беруть темний варіант), ліворуч затемнення під текст. */
+.hero {
+  color-scheme: dark; color: var(--text);
+  background:
+    linear-gradient(90deg, rgba(14,16,34,.92) 0%, rgba(14,16,34,.6) 45%, rgba(14,16,34,0) 72%),
+    #0e1022 url("../img/hero-cards.jpg") right center / cover no-repeat;
+  position: relative; isolation: isolate;
+}
+/* Другий фон — img/hero-materials.jpg, для ролі «Шукаю працівника»: шар поверх першого, плавно проявляється (js/main.js ставить .is-employer) */
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(14,16,34,.92) 0%, rgba(14,16,34,.6) 45%, rgba(14,16,34,0) 72%),
+    #0e1022 url("../img/hero-materials.jpg") right center / cover no-repeat;
+  opacity: 0; transition: opacity 400ms var(--ease);
+}
+.hero.is-employer::before { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .hero::before { transition: none; } }
 .preview__cap { margin: 2px 4px 14px; font-family: var(--font-mono); font-size: .875rem; font-weight: 500; letter-spacing: .02em; text-transform: uppercase; color: #b4b4b8; }
 .vlist { display: grid; gap: 10px; }
 .vcard {
@@ -253,7 +285,7 @@ svg { stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round
 
 /* Пошук: одна смуга, мітки всередині полів */
 .search {
-  margin-top: var(--s6); width: 100%; padding: 10px;
+  width: 100%; padding: 10px;
   display: grid; gap: 10px; grid-template-columns: 1.4fr 1fr auto; align-items: stretch;
   border-radius: 22px;
   box-shadow: inset 0 0 0 2px var(--ink);
@@ -268,6 +300,19 @@ svg { stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round
 .search .field__icon { top: 50%; }
 .search__submit { min-width: 160px; min-height: 68px; border-radius: 14px; font-size: 1.125rem; }
 .search .chips { padding: 4px 4px 2px; }
+/* Пошук прикріплений під шапкою (js/main.js ставить .is-docked, місце тримає висоту, ліво/ширину — як у місця).
+   Компактніше: без швидких фільтрів, нижчі поля; лишається в темній схемі головного блоку. */
+.search.is-docked {
+  position: fixed; z-index: 9; top: calc(var(--dock-top, 68px) + 8px);
+  background: #1d1f33;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 14px 36px rgba(6,7,22,.35);
+  animation: dock-in 220ms var(--ease);
+}
+.search.is-docked .chips { display: none; }
+.search.is-docked .field input { min-height: 56px; padding-top: 20px; }
+.search.is-docked .search__submit { min-height: 56px; }
+@keyframes dock-in { from { opacity: 0; transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .search.is-docked { animation: none; } }
 
 /* Поля (спільні для всіх форм) */
 .field label { display: block; font-size: 1rem; font-weight: 600; margin: 0 0 6px 2px; }
@@ -353,10 +398,23 @@ svg { stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round
 }
 
 /* Кроки: темна смуга, три колонки з великими кольоровими номерами */
+.how { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--s6); }
 .steps {
   display: grid; grid-template-columns: repeat(3, 1fr);
   border-radius: var(--r-card); overflow: hidden;
   background: light-dark(#19191c, #27282c); color: #ffffff;
+}
+/* Знак-гаманець праворуч від темної смуги, на фоні сторінки: темно-синій у світлій темі, білий у темній
+   (окремі файли, бо тема сайту може не збігатися з системною); від'ємні поля ховають місце для монеток і дна в полотні */
+.how__mark { display: block; padding-right: var(--s3); }
+/* поля рахуються з полотна tools/wallet.py (VB "-130 -1450 2548 3353", знак 2288×1603): згори місце для монеток, знизу для дна */
+.how__mark .wallet { --w: 124px; display: block; width: var(--w); height: auto; max-width: none; margin: calc(var(--w) * -1450 / 2548) calc(var(--w) * -130 / 2548) calc(var(--w) * -300 / 2548); }
+.how__dark { display: none; }
+:root[data-theme="dark"] .how__light { display: none; }
+:root[data-theme="dark"] .how__dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .how__light { display: none; }
+  :root:not([data-theme="light"]) .how__dark { display: block; }
 }
 .step { padding: var(--s5) var(--s5) var(--s6); }
 .step + .step { box-shadow: inset 1px 0 0 rgba(255,255,255,.12); }
@@ -428,8 +486,9 @@ svg { stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round
 
 /* ---------- Адаптив ---------- */
 @media (max-width: 960px) {
-  .hero__inner { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "seg" "title" "lead" "search" "toast" "rand" "prev"; }
-  .hero__preview { margin-top: var(--s5); }
+  .hero__inner { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "seg" "title" "lead" "search" "toast" "rand"; }
+  .hero { background: linear-gradient(rgba(14,16,34,.72), rgba(14,16,34,.72)), #0e1022 url("../img/hero-cards.jpg") 70% center / cover no-repeat; }
+  .hero::before { background: linear-gradient(rgba(14,16,34,.72), rgba(14,16,34,.72)), #0e1022 url("../img/hero-materials.jpg") 70% center / cover no-repeat; }
   .tiles { grid-template-columns: 1fr 1fr; }
   .tiles li:nth-child(n) { grid-column: auto; grid-row: auto; }
   .tiles li:nth-child(1) { grid-column: span 2; }
@@ -437,7 +496,13 @@ svg { stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round
 @media (max-width: 860px) {
   .search { grid-template-columns: 1fr; }
   .search__submit { width: 100%; }
+  /* На телефоні прикріплений пошук — один рядок: професія + кнопка (місто лишається у формі, лише сховане) */
+  .search.is-docked { grid-template-columns: 1fr auto; padding: 6px; gap: 6px; }
+  .search.is-docked .field:nth-of-type(2) { display: none; }
+  .search.is-docked .search__submit { width: auto; min-width: 0; padding-inline: var(--s3); }
   .steps { grid-template-columns: 1fr; }
+  .how { grid-template-columns: 1fr; gap: var(--s5); }
+  .how__mark { justify-self: center; padding: var(--s3) 0 0; }
   .step + .step { box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
   .step { padding: var(--s4) var(--s4) var(--s5); }
   .cta { flex-direction: column; align-items: flex-start; padding: var(--s5); }
@@ -457,7 +522,7 @@ svg { stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round
 @media (max-width: 440px) {
   /* Шапка на телефоні: мова, тема, «Aa» і «Увійти» важливіші за підпис логотипа — лишаємо знак */
   .logo__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .logo__mark { width: 36px; height: 36px; }
+  .logo__mark svg { width: 44px; }
 }
 @media (max-width: 400px) {
   .wrap { width: calc(100% - 2 * var(--s3)); }
@@ -468,6 +533,7 @@ svg { stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }
+  .seg-hint { animation: none !important; }   /* інакше нескінченне «натискання» миготить */
 }
 @media (prefers-contrast: more) {
   :root { --hairline: var(--line); --text-2: var(--text); }

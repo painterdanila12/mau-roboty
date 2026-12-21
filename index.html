@@ -57,12 +57,17 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700;800&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700;800&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="js/theme.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/i18n-dict.js"></script>
   <script src="js/i18n-info.js"></script>
   <script src="js/i18n-top.js"></script>
+  <script src="js/i18n-home.js"></script>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/info.css">
   <link rel="stylesheet" href="css/states.css">
@@ -75,9 +80,7 @@
   <header class="header">
     <div class="wrap header__row">
       <a class="logo" href="/" aria-label="Маю роботу, на головну">
-        <span class="logo__mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
+        <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 2288 1603" width="40" height="28" fill="currentColor" focusable="false"><path d="M2252.74 949.829L2129.69 319.259C2116.46 251.449 2085.64 190.089 2043.44 137.549L2001.41 93.6294C1922.69 23.5794 1820.99 -10.3506 1714.97 3.29944C1636.94 13.3394 1562.66 42.7594 1500.12 91.9594L912.811 554.089L845.491 604.239C794.861 641.959 706.331 668.329 643.471 649.649C601.561 637.189 566.581 611.659 539.371 577.349C464.951 483.489 408.52 334.829 453.38 222.079C475.21 167.209 527.221 136.129 586.331 142.929C649.021 150.129 702.331 184.889 752.621 222.729L981.34 395.349L1087.01 309.769L830.681 116.019C771.031 69.7294 707.331 35.0594 634.701 14.8394C528.251 -14.8006 416.26 -0.470554 324.98 61.7194C290.84 84.9794 261.781 111.099 236.471 143.999C194.701 198.279 165.881 260.269 152.701 328.749L14.8305 1045.06C6.09054 1090.45 -0.829459 1132.16 0.0805405 1178.05C2.09054 1279.1 38.7503 1372.47 103.36 1448.84L146.07 1491.82C296.43 1622.59 511.991 1634.3 688.761 1546.03C736.191 1522.35 777.191 1493.59 819.041 1461.63L905.15 1395.88L1221.09 1153.82L1400.02 1017.06C1433.92 991.149 1468.52 970.179 1508.7 955.419C1603.27 920.679 1691.75 948.2 1752.72 1027.4C1796.16 1083.82 1827.2 1146.58 1845.11 1215.62C1861.86 1280.22 1865.67 1364.47 1822.28 1413.79C1760.59 1483.9 1653.07 1433.5 1581.58 1384.13L1310.5 1182.79L1204.47 1266.98L1507.4 1492.99C1643.03 1587.7 1801.1 1629.34 1962.16 1585.2C2033.46 1565.66 2096.51 1529.99 2150.26 1480.23C2254.06 1384.13 2307.59 1233.88 2280.95 1095.89L2252.75 949.839L2252.74 949.829ZM1958.85 1443.09C2009.61 1317.73 1980.44 1178.22 1922.05 1060.02C1892.61 1000.25 1857.85 946.419 1811.52 899.129C1796.23 883.709 1773.76 863.929 1743.37 845.809C1729.42 837.489 1704.47 822.839 1668.89 812.709C1618.68 798.419 1575.53 801.189 1552.3 804.249C1508.59 809.999 1478.08 824.329 1438.85 842.749C1407.45 857.489 1382.54 872.529 1365.1 883.969L1269.62 953.379L702.09 1384.87C676.02 1404.69 649.051 1418.76 619.911 1432.85C488.521 1496.41 320.01 1483.25 217.67 1378.54C151.02 1310.34 117.471 1213.55 135.551 1117.94L218.29 680.329L278.491 365.409C284.981 331.439 294.961 300.959 311.011 270.899C308.581 320.239 312.901 359.939 317.081 386.329C317.081 386.329 345.981 568.749 495.621 724.679C503.901 733.299 512.38 741.009 512.38 741.009C512.38 741.009 533.341 760.039 553.491 772.869C588.951 795.459 642.93 797.349 661.82 798.009C685.68 798.849 734.641 798.309 793.351 779.129C852.771 759.709 897.141 729.609 926.791 704.849L981.15 664.379L1043.02 615.399L1290.58 421.519L1565.28 207.479C1633.9 154.009 1720.48 118.059 1806.35 137.619C1910.7 161.389 1984.42 252.639 2004.3 355.869L2059.91 644.549L2151.99 1127.83C2178.2 1265.39 2089.99 1399.49 1958.86 1443.1L1958.85 1443.09Z"/><path d="M1731.45 643.259C1813.54 643.259 1880.09 576.711 1880.09 494.62C1880.09 412.528 1813.54 345.979 1731.45 345.979C1649.36 345.979 1582.81 412.528 1582.81 494.62C1582.81 576.711 1649.36 643.259 1731.45 643.259Z"/></svg></span>
         <span class="logo__text">Маю роботу</span>
       </a>
       <div class="header__actions">
@@ -104,19 +107,18 @@
           <button class="segmented__item is-active" role="tab" aria-selected="true" data-role="seeker" type="button">Шукаю роботу</button>
           <button class="segmented__item" role="tab" aria-selected="false" data-role="employer" type="button">Шукаю працівника</button>
           <span class="segmented__thumb" aria-hidden="true"></span>
+          <!-- Підказка-пальчик над другою роллю: зникає за 5 с або після натискання перемикача (js/main.js) -->
+          <svg class="seg-hint" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 9.5V4a2 2 0 0 0-4 0v10l-1.6-1.6a2 2 0 0 0-2.8 2.8l3.6 3.6C6.7 20.3 8.4 22 12 22h2a8 8 0 0 0 8-8v-3a2 2 0 0 0-4 0v-1a2 2 0 0 0-4 0V9a2 2 0 0 0-4 0z"/><path d="M14 10v1M18 11v1M10 9.5V11"/></svg>
         </div>
 
-        <!-- Гасло-обіцянка (принципи 6–7). Заголовок: останнє слово змінюється (js/rotator.js), без JS лишається перше -->
-        <p class="hero__kicker"><span>Безкоштовно</span><span>Чесно</span><span>Назавжди</span></p>
-        <h1 class="hero__title" data-text-seeker='Робота <span class="rot" data-rot="для вас.|поруч.|до душі.|без обману.">для вас.</span>' data-text-employer='Люди <span class="rot" data-rot="у команду.|на зміну.|надовго.|поруч.">у команду.</span>'>Робота <span class="rot" data-rot="для вас.|поруч.|до душі.|без обману.">для вас.</span></h1>
-        <p class="hero__lead" data-text-seeker="Напишіть, ким хочете працювати, і де. Решту підкажемо." data-text-employer="Напишіть, кого шукаєте, і де. Покажемо готових до роботи.">Напишіть, ким хочете працювати, і де. Решту підкажемо.</p>
+        <!-- Головний заголовок — слоган сервісу, під ним гасло-обіцянка (принципи 6–7) і опис (рішення власника 2026-12-21) -->
+        <h1 class="hero__title">Пошук роботи, яким приємно користуватися</h1>
+        <p class="hero__kicker"><span>Безкоштовно</span><span>Перевірено</span></p>
+        <p class="hero__lead">«Маю роботу» — це український сервіс пошуку роботи та працівників. Ми прибрали все, що заважає: платні підйоми, нереальні зарплати, незручні анкети й дрібний шрифт. Залишили головне — зрозумілі вакансії, нову верифікацію роботодавців і швидкий відгук.</p>
 
-        <!-- Приклади вакансій поруч із заголовком (js/hero.js; поки з демо-набору) -->
-        <aside class="hero__preview" aria-labelledby="previewCap">
-          <p class="preview__cap" id="previewCap" data-text-seeker="Приклади вакансій" data-text-employer="Так шукачі побачать вашу вакансію">Приклади вакансій</p>
-          <ul class="vlist" id="heroVacancies"></ul>
-        </aside>
 
+        <!-- Місце пошуку: при прокрутці картка пошуку чіпляється під шапку й лишається вгорі (js/main.js) -->
+        <div class="search-slot" id="searchSlot">
         <form class="search card" action="#" role="search" id="searchForm">
           <div class="field">
             <label for="q" data-text-seeker="Професія або посада" data-text-employer="Кого шукаєте">Професія або посада</label>
@@ -142,24 +144,14 @@
             <label class="chip"><input type="checkbox" name="f" value="remote"><span>Віддалено</span></label>
             <label class="chip"><input type="checkbox" name="f" value="no-exp"><span>Без досвіду</span></label>
             <label class="chip"><input type="checkbox" name="f" value="part"><span>Неповний день</span></label>
-            <label class="chip"><input type="checkbox" name="f" value="salary"><span>Із зарплатою</span></label>
           </fieldset>
         </form>
+        </div>
         <p class="toast" id="toast" role="status" aria-live="polite"></p>
 
         <button class="btn btn--secondary btn--lg random-open" id="randomOpen" type="button" aria-expanded="false" aria-controls="random">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.3"/><circle cx="15.5" cy="15.5" r="1.3"/><circle cx="12" cy="12" r="1.3"/></svg>
           Випадкові вакансії
-        </button>
-      </div>
-
-      <!-- Біжучий рядок вакансій (js/ticker.js; поки з демо-набору). Кнопка «Пауза» — для тих, кому рух заважає -->
-      <div class="ticker" id="ticker" aria-label="Свіжі вакансії" role="region" hidden>
-        <div class="ticker__track"><ul class="ticker__list" id="tickerList"></ul></div>
-        <button class="ticker__pause" id="tickerPause" type="button" aria-pressed="false" title="Зупинити рядок">
-          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
-          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>
-          <span class="visually-hidden">Зупинити рядок</span>
         </button>
       </div>
     </section>
@@ -197,6 +189,7 @@
     <section class="section" id="how" aria-labelledby="howTitle">
       <div class="wrap">
         <h2 class="section__title" id="howTitle">Три кроки — і готово</h2>
+        <div class="how">
         <ol class="steps">
           <li class="step">
             <span class="step__num" aria-hidden="true">Крок 1</span>
@@ -214,6 +207,11 @@
             <p data-text-seeker="Анкета вже заповнена — просто натисніть «Відгукнутися»." data-text-employer="Напишіть або зателефонуйте прямо з кабінету.">Анкета вже заповнена — просто натисніть «Відгукнутися».</p>
           </li>
         </ol>
+        <span class="how__mark" aria-hidden="true">
+          <picture class="how__light"><source srcset="img/logo-navy.svg" media="(prefers-reduced-motion: reduce)"><img class="wallet" src="img/logo-animated-navy.svg" alt="" width="124" height="163"></picture>
+          <picture class="how__dark"><source srcset="img/logo-white.svg" media="(prefers-reduced-motion: reduce)"><img class="wallet" src="img/logo-animated-white.svg" alt="" width="124" height="163" loading="lazy"></picture>
+        </span>
+        </div>
       </div>
     </section>
 
@@ -245,14 +243,125 @@
       </div>
     </section>
 
+    <!-- 6. Банер «Залишайся з нами»: віяло квадратних картонних тек із вкладеними аркушами й діловими значками -->
+    <section class="section section--promo" aria-labelledby="promoTitle">
+      <div class="wrap">
+        <div class="promo">
+          <div class="promo__body">
+            <!-- Знак-гаманець без анімації (рішення власника 2026-12-21): анімований лишився в блоці «Як це працює» -->
+            <span class="promo__mark" aria-hidden="true"><img class="wallet" src="img/logo-white.svg" alt="" width="98" height="129" loading="lazy"></span>
+            <h2 class="promo__title" id="promoTitle">Вакансій дедалі більше, маєш змогу дізнаватись першим</h2>
+            <p class="promo__free">Безкоштовно</p>
+            <span class="promo__cta">
+              <a class="btn btn--lg promo__btn" id="promoBtn" href="register.html?type=seeker">Отримувати сповіщення про вакансії</a>
+              <svg class="promo__hint" id="promoHint" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 9.5V4a2 2 0 0 0-4 0v10l-1.6-1.6a2 2 0 0 0-2.8 2.8l3.6 3.6C6.7 20.3 8.4 22 12 22h2a8 8 0 0 0 8-8v-3a2 2 0 0 0-4 0v-1a2 2 0 0 0-4 0V9a2 2 0 0 0-4 0z"/><path d="M14 10v1M18 11v1M10 9.5V11"/></svg>
+            </span>
+          </div>
+          <div class="promo__art">
+            <svg class="promo__fan" viewBox="0 0 800 560" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="promoShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="-6" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".32"/></filter>
+    <filter id="promoInner" x="-5%" y="-30%" width="110%" height="160%"><feDropShadow dx="0" dy="-3" stdDeviation="4" flood-color="#000" flood-opacity=".22"/></filter>
+    <filter id="promoPaper0" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="11" result="g"/><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="3" seed="5" result="b"/><feTurbulence type="turbulence" baseFrequency=".09 .16" numOctaves="2" seed="3" result="f"/><feComposite in="g" in2="b" operator="arithmetic" k2=".55" k3=".45" result="gb"/><feComposite in="gb" in2="f" operator="arithmetic" k2=".85" k3=".3" k4="-.08" result="m"/><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="1" seed="29" result="sp"/><feComponentTransfer in="sp" result="sp2"><feFuncR type="discrete" tableValues="1 1 1 1 1 1 1 1 .55"/><feFuncG type="discrete" tableValues="1 1 1 1 1 1 1 1 .55"/><feFuncB type="discrete" tableValues="1 1 1 1 1 1 1 1 .55"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer><feBlend in="m" in2="sp2" mode="multiply"/><feColorMatrix values=".33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 0 1"/><feComposite operator="in" in2="SourceGraphic"/></filter>
+    <filter id="promoPaper1" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="18" result="g"/><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="3" seed="18" result="b"/><feTurbulence type="turbulence" baseFrequency=".09 .16" numOctaves="2" seed="8" result="f"/><feComposite in="g" in2="b" operator="arithmetic" k2=".55" k3=".45" result="gb"/><feComposite in="gb" in2="f" operator="arithmetic" k2=".85" k3=".3" k4="-.08" result="m"/><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="1" seed="32" result="sp"/><feComponentTransfer in="sp" result="sp2"><feFuncR type="discrete" tableValues="1 1 1 1 1 1 1 1 .55"/><feFuncG type="discrete" tableValues="1 1 1 1 1 1 1 1 .55"/><feFuncB type="discrete" tableValues="1 1 1 1 1 1 1 1 .55"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer><feBlend in="m" in2="sp2" mode="multiply"/><feColorMatrix values=".33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 0 1"/><feComposite operator="in" in2="SourceGraphic"/></filter>
+    <filter id="promoPaper2" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="25" result="g"/><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="3" seed="31" result="b"/><feTurbulence type="turbulence" baseFrequency=".09 .16" numOctaves="2" seed="13" result="f"/><feComposite in="g" in2="b" operator="arithmetic" k2=".55" k3=".45" result="gb"/><feComposite in="gb" in2="f" operator="arithmetic" k2=".85" k3=".3" k4="-.08" result="m"/><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="1" seed="35" result="sp"/><feComponentTransfer in="sp" result="sp2"><feFuncR type="discrete" tableValues="1 1 1 1 1 1 1 1 .55"/><feFuncG type="discrete" tableValues="1 1 1 1 1 1 1 1 .55"/><feFuncB type="discrete" tableValues="1 1 1 1 1 1 1 1 .55"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer><feBlend in="m" in2="sp2" mode="multiply"/><feColorMatrix values=".33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 0 1"/><feComposite operator="in" in2="SourceGraphic"/></filter>
+    <filter id="promoPaper3" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="32" result="g"/><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="3" seed="44" result="b"/><feTurbulence type="turbulence" baseFrequency=".09 .16" numOctaves="2" seed="18" result="f"/><feComposite in="g" in2="b" operator="arithmetic" k2=".55" k3=".45" result="gb"/><feComposite in="gb" in2="f" operator="arithmetic" k2=".85" k3=".3" k4="-.08" result="m"/><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="1" seed="38" result="sp"/><feComponentTransfer in="sp" result="sp2"><feFuncR type="discrete" tableValues="1 1 1 1 1 1 1 1 .55"/><feFuncG type="discrete" tableValues="1 1 1 1 1 1 1 1 .55"/><feFuncB type="discrete" tableValues="1 1 1 1 1 1 1 1 .55"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer><feBlend in="m" in2="sp2" mode="multiply"/><feColorMatrix values=".33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 0 1"/><feComposite operator="in" in2="SourceGraphic"/></filter>
+    <filter id="promoPaper4" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="39" result="g"/><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="3" seed="57" result="b"/><feTurbulence type="turbulence" baseFrequency=".09 .16" numOctaves="2" seed="23" result="f"/><feComposite in="g" in2="b" operator="arithmetic" k2=".55" k3=".45" result="gb"/><feComposite in="gb" in2="f" operator="arithmetic" k2=".85" k3=".3" k4="-.08" result="m"/><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="1" seed="41" result="sp"/><feComponentTransfer in="sp" result="sp2"><feFuncR type="discrete" tableValues="1 1 1 1 1 1 1 1 .55"/><feFuncG type="discrete" tableValues="1 1 1 1 1 1 1 1 .55"/><feFuncB type="discrete" tableValues="1 1 1 1 1 1 1 1 .55"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer><feBlend in="m" in2="sp2" mode="multiply"/><feColorMatrix values=".33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 0 1"/><feComposite operator="in" in2="SourceGraphic"/></filter>
+    <linearGradient id="promoIcon0" gradientUnits="userSpaceOnUse" x1="2" y1="3" x2="22" y2="21"><stop offset="0" stop-color="#5aaeff"/><stop offset="1" stop-color="#1d5fe6"/></linearGradient>
+    <linearGradient id="promoIcon1" gradientUnits="userSpaceOnUse" x1="2" y1="3" x2="22" y2="21"><stop offset="0" stop-color="#a58fff"/><stop offset="1" stop-color="#5f3fe0"/></linearGradient>
+    <linearGradient id="promoIcon2" gradientUnits="userSpaceOnUse" x1="2" y1="3" x2="22" y2="21"><stop offset="0" stop-color="#ff7fbd"/><stop offset="1" stop-color="#d92c80"/></linearGradient>
+    <linearGradient id="promoIcon3" gradientUnits="userSpaceOnUse" x1="2" y1="3" x2="22" y2="21"><stop offset="0" stop-color="#ff8a70"/><stop offset="1" stop-color="#d9432c"/></linearGradient>
+    <linearGradient id="promoIcon4" gradientUnits="userSpaceOnUse" x1="2" y1="3" x2="22" y2="21"><stop offset="0" stop-color="#ffbe2e"/><stop offset="1" stop-color="#e57a00"/></linearGradient>
+    <linearGradient id="promoTone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".09"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".07"/></linearGradient>
+  </defs>
+  <g class="promo__tile" style="--a:20.0deg;--i:0" transform="translate(90 500) rotate(20.0)">
+    <g filter="url(#promoShadow)">
+      <path d="M0 -69.1V-524.2Q0 -547.2 23.0 -547.2H195.8C218.9 -547.2 224.6 -518.4 253.4 -518.4H506.9Q576.0 -518.4 576.0 -449.3V-69.1Q576.0 0 506.9 0H69.1Q0 0 0 -69.1Z" fill="#3f82cc"/>
+      <path class="promo__paper" d="M0 -69.1V-524.2Q0 -547.2 23.0 -547.2H195.8C218.9 -547.2 224.6 -518.4 253.4 -518.4H506.9Q576.0 -518.4 576.0 -449.3V-69.1Q576.0 0 506.9 0H69.1Q0 0 0 -69.1Z" fill="#808080" filter="url(#promoPaper0)"/>
+      <rect x="57.6" y="-498.2" width="460.8" height="230.4" rx="14.4" fill="#dfeeff" transform="rotate(-1 288.0 -498.2)"/>
+      <rect x="0" y="-460.8" width="576.0" height="460.8" rx="69.1" fill="#4fa3ff" filter="url(#promoInner)"/>
+      <rect class="promo__paper" x="0" y="-460.8" width="576.0" height="460.8" rx="69.1" fill="#808080" filter="url(#promoPaper0)"/>
+      <rect x="0" y="-460.8" width="576.0" height="460.8" rx="69.1" fill="url(#promoTone)"/>
+      <path d="M41.5 -460.1H534.5" stroke="#fff" stroke-opacity=".35" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g class="promo__logo" transform="translate(384.7 -419.3)">
+      <rect width="149.8" height="149.8" rx="38.9" fill="#fff"/>
+      <g transform="translate(21.0 21.0) scale(4.493)" fill="none" stroke="url(#promoIcon0)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="10" rx="1.5"/><path d="M5 14.5h14l2.2 4a1 1 0 01-.9 1.5H3.7a1 1 0 01-.9-1.5z"/><path d="M10.5 17.5h3"/></g>
+    </g>
+  </g>
+  <g class="promo__tile" style="--a:7.5deg;--i:1" transform="translate(90 500) rotate(7.5)">
+    <g filter="url(#promoShadow)">
+      <path d="M0 -49.4V-374.9Q0 -391.4 16.5 -391.4H140.1C156.6 -391.4 160.7 -370.8 181.3 -370.8H362.6Q412.0 -370.8 412.0 -321.4V-49.4Q412.0 0 362.6 0H49.4Q0 0 0 -49.4Z" fill="#7c6acc"/>
+      <path class="promo__paper" d="M0 -49.4V-374.9Q0 -391.4 16.5 -391.4H140.1C156.6 -391.4 160.7 -370.8 181.3 -370.8H362.6Q412.0 -370.8 412.0 -321.4V-49.4Q412.0 0 362.6 0H49.4Q0 0 0 -49.4Z" fill="#808080" filter="url(#promoPaper1)"/>
+      <rect x="41.2" y="-356.4" width="329.6" height="164.8" rx="10.3" fill="#ede9ff" transform="rotate(-1 206.0 -356.4)"/>
+      <rect x="0" y="-329.6" width="412.0" height="329.6" rx="49.4" fill="#9b85ff" filter="url(#promoInner)"/>
+      <rect class="promo__paper" x="0" y="-329.6" width="412.0" height="329.6" rx="49.4" fill="#808080" filter="url(#promoPaper1)"/>
+      <rect x="0" y="-329.6" width="412.0" height="329.6" rx="49.4" fill="url(#promoTone)"/>
+      <path d="M29.7 -328.9H382.3" stroke="#fff" stroke-opacity=".35" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g class="promo__logo" transform="translate(275.2 -299.9)">
+      <rect width="107.1" height="107.1" rx="27.9" fill="#fff"/>
+      <g transform="translate(15.0 15.0) scale(3.214)" fill="none" stroke="url(#promoIcon1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M14 6a6 6 0 0 1 6 6v3"/><path d="M4 15v-3a6 6 0 0 1 6-6"/><rect x="2" y="15" width="20" height="4" rx="1"/></g>
+    </g>
+  </g>
+  <g class="promo__tile" style="--a:-5.0deg;--i:2" transform="translate(90 500) rotate(-5.0)">
+    <g filter="url(#promoShadow)">
+      <path d="M0 -35.3V-267.5Q0 -279.3 11.8 -279.3H100.0C111.7 -279.3 114.7 -264.6 129.4 -264.6H258.7Q294.0 -264.6 294.0 -229.3V-35.3Q294.0 0 258.7 0H35.3Q0 0 0 -35.3Z" fill="#cc5d92"/>
+      <path class="promo__paper" d="M0 -35.3V-267.5Q0 -279.3 11.8 -279.3H100.0C111.7 -279.3 114.7 -264.6 129.4 -264.6H258.7Q294.0 -264.6 294.0 -229.3V-35.3Q294.0 0 258.7 0H35.3Q0 0 0 -35.3Z" fill="#808080" filter="url(#promoPaper2)"/>
+      <rect x="29.4" y="-254.3" width="235.2" height="117.6" rx="7.4" fill="#ffe6f2" transform="rotate(-1 147.0 -254.3)"/>
+      <rect x="0" y="-235.2" width="294.0" height="235.2" rx="35.3" fill="#ff74b6" filter="url(#promoInner)"/>
+      <rect class="promo__paper" x="0" y="-235.2" width="294.0" height="235.2" rx="35.3" fill="#808080" filter="url(#promoPaper2)"/>
+      <rect x="0" y="-235.2" width="294.0" height="235.2" rx="35.3" fill="url(#promoTone)"/>
+      <path d="M21.2 -234.5H272.8" stroke="#fff" stroke-opacity=".35" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g class="promo__logo" transform="translate(196.4 -214.0)">
+      <rect width="76.4" height="76.4" rx="19.9" fill="#fff"/>
+      <g transform="translate(10.7 10.7) scale(2.293)" fill="none" stroke="url(#promoIcon2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></g>
+    </g>
+  </g>
+  <g class="promo__tile" style="--a:-17.5deg;--i:3" transform="translate(90 500) rotate(-17.5)">
+    <g filter="url(#promoShadow)">
+      <path d="M0 -25.2V-191.1Q0 -199.5 8.4 -199.5H71.4C79.8 -199.5 81.9 -189.0 92.4 -189.0H184.8Q210.0 -189.0 210.0 -163.8V-25.2Q210.0 0 184.8 0H25.2Q0 0 0 -25.2Z" fill="#cc624f"/>
+      <path class="promo__paper" d="M0 -25.2V-191.1Q0 -199.5 8.4 -199.5H71.4C79.8 -199.5 81.9 -189.0 92.4 -189.0H184.8Q210.0 -189.0 210.0 -163.8V-25.2Q210.0 0 184.8 0H25.2Q0 0 0 -25.2Z" fill="#808080" filter="url(#promoPaper3)"/>
+      <rect x="21.0" y="-181.7" width="168.0" height="84.0" rx="5.2" fill="#ffe7e3" transform="rotate(-1 105.0 -181.7)"/>
+      <rect x="0" y="-168.0" width="210.0" height="168.0" rx="25.2" fill="#ff7a63" filter="url(#promoInner)"/>
+      <rect class="promo__paper" x="0" y="-168.0" width="210.0" height="168.0" rx="25.2" fill="#808080" filter="url(#promoPaper3)"/>
+      <rect x="0" y="-168.0" width="210.0" height="168.0" rx="25.2" fill="url(#promoTone)"/>
+      <path d="M15.1 -167.2H194.9" stroke="#fff" stroke-opacity=".35" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g class="promo__logo" transform="translate(140.3 -152.9)">
+      <rect width="54.6" height="54.6" rx="14.2" fill="#fff"/>
+      <g transform="translate(7.6 7.6) scale(1.638)" fill="none" stroke="url(#promoIcon3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h7.5l4 4v14h-11.5z"/><path d="M14 3v4h4M9.5 12h5M9.5 15.5h5"/></g>
+    </g>
+  </g>
+  <g class="promo__tile" style="--a:-30.0deg;--i:4" transform="translate(90 500) rotate(-30.0)">
+    <g filter="url(#promoShadow)">
+      <path d="M0 -18.0V-136.5Q0 -142.5 6.0 -142.5H51.0C57.0 -142.5 58.5 -135.0 66.0 -135.0H132.0Q150.0 -135.0 150.0 -117.0V-18.0Q150.0 0 132.0 0H18.0Q0 0 0 -18.0Z" fill="#cc9e29"/>
+      <path class="promo__paper" d="M0 -18.0V-136.5Q0 -142.5 6.0 -142.5H51.0C57.0 -142.5 58.5 -135.0 66.0 -135.0H132.0Q150.0 -135.0 150.0 -117.0V-18.0Q150.0 0 132.0 0H18.0Q0 0 0 -18.0Z" fill="#808080" filter="url(#promoPaper4)"/>
+      <rect x="15.0" y="-129.8" width="120.0" height="60.0" rx="3.8" fill="#fff5da" transform="rotate(-1 75.0 -129.8)"/>
+      <rect x="0" y="-120.0" width="150.0" height="120.0" rx="18.0" fill="#ffc533" filter="url(#promoInner)"/>
+      <rect class="promo__paper" x="0" y="-120.0" width="150.0" height="120.0" rx="18.0" fill="#808080" filter="url(#promoPaper4)"/>
+      <rect x="0" y="-120.0" width="150.0" height="120.0" rx="18.0" fill="url(#promoTone)"/>
+      <path d="M10.8 -119.2H139.2" stroke="#fff" stroke-opacity=".35" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g class="promo__logo" transform="translate(100.2 -109.2)">
+      <rect width="39.0" height="39.0" rx="10.1" fill="#fff"/>
+      <g transform="translate(5.5 5.5) scale(1.170)" fill="none" stroke="url(#promoIcon4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0110.5 4h3A1.5 1.5 0 0115 5.5V7M3 12.5h18M12 11.5v2.2"/></g>
+    </g>
+  </g>
+</svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== 7. Про сервіс: багато пояснень для людей і пошукових систем ===== -->
 
     <!-- 7.1 Коротко в цифрах (лише те, що гарантовано правилами сайту, без вигаданої статистики) -->
     <section class="section section--tint" id="about" aria-labelledby="aboutTitle">
       <div class="wrap">
         <span class="section__eyebrow">Про сервіс</span>
-        <h2 class="section__title" id="aboutTitle">Пошук роботи, яким приємно користуватися</h2>
-        <p class="info-lead">«Маю роботу» — це український сервіс пошуку роботи та працівників. Ми прибрали все, що заважає: платні підйоми, приховані зарплати, нескінченні анкети й дрібний шрифт. Залишили головне — зрозумілі вакансії, перевірених роботодавців і швидкий відгук.</p>
+        <h2 class="section__title" id="aboutTitle">Коротко в цифрах</h2>
         <ul class="facts">
           <li class="fact card"><strong class="fact__num">0&nbsp;грн</strong><span>коштує все: і для шукачів, і для роботодавців</span></li>
           <li class="fact card"><strong class="fact__num">100&nbsp;%</strong><span>вакансій із зарплатою — без неї оголошення не опублікувати</span></li>
@@ -266,8 +375,18 @@
     <section class="section" id="principle" aria-labelledby="principleTitle">
       <div class="wrap">
         <h2 class="section__title" id="principleTitle">Як усе влаштовано всередині</h2>
+        <!-- Перемикач карток: показується одна, друга прихована (рішення власника 2026-12-21).
+             Той самий вигляд, що в головному блоці, але на 20 % менший; роль сайту не змінює (js/main.js) -->
+        <div class="duo-switch">
+          <span class="duo-switch__label" id="duoSwitchLabel">Для тих, хто:</span>
+          <div class="segmented segmented--sm" id="duoSeg" role="tablist" aria-labelledby="duoSwitchLabel">
+            <button class="segmented__item is-active" role="tab" aria-selected="true" aria-controls="duoSeeker" id="duoTabSeeker" data-duo="seeker" type="button">Шукає роботу</button>
+            <button class="segmented__item" role="tab" aria-selected="false" aria-controls="duoEmployer" id="duoTabEmployer" data-duo="employer" type="button" tabindex="-1">Шукає робітника</button>
+            <span class="segmented__thumb" aria-hidden="true"></span>
+          </div>
+        </div>
         <div class="duo">
-          <article class="duo__col card">
+          <article class="duo__col card" id="duoSeeker" role="tabpanel" aria-labelledby="duoTabSeeker">
             <h3 class="duo__title"><span class="duo__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></span>Якщо ви шукаєте роботу</h3>
             <ol class="flow">
               <li><strong>Анкета замість резюме.</strong> Ім'я, телефон, яку роботу хочете і скільки бажаєте отримувати. Резюме, фото й рекомендації — за бажанням, коли буде час.</li>
@@ -277,7 +396,7 @@
               <li><strong>Почали працювати — підтвердьте.</strong> Одна кнопка «Я тут працюю» допомагає іншим людям бачити, яким роботодавцям можна вірити.</li>
             </ol>
           </article>
-          <article class="duo__col card">
+          <article class="duo__col card" id="duoEmployer" role="tabpanel" aria-labelledby="duoTabEmployer" hidden>
             <h3 class="duo__title"><span class="duo__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18"/></svg></span>Якщо ви шукаєте працівника</h3>
             <ol class="flow">
               <li><strong>Профіль компанії.</strong> Назва, логотип, сфера, місто й кілька слів про вас. Перевірка компанії займає кілька хвилин і відкриває позначку «Перевірено».</li>
@@ -287,6 +406,14 @@
               <li><strong>Найняли — позначте.</strong> Кожен найм, який підтвердить і сам працівник, підвищує ваш Кредит довіри. Що довше люди у вас працюють, то вище ви в очах кандидатів.</li>
             </ol>
           </article>
+          <!-- Фото праворуч від картки (рішення власника 2026-12-21); на вузькому екрані — під карткою.
+               Своє для кожної вкладки перемикача: шукач — телефон, роботодавець — ноутбук (js/main.js ховає зайве) -->
+          <figure class="duo__photo" data-duo-photo="seeker">
+            <img src="img/principle-phone.jpg" width="1024" height="1024" loading="lazy" decoding="async" alt="Телефон зі знаком «Маю роботу» в руці, на столі листи й газети">
+          </figure>
+          <figure class="duo__photo" data-duo-photo="employer" hidden>
+            <img src="img/principle-laptop.jpg" width="1024" height="1024" loading="lazy" decoding="async" alt="Ноутбук зі знаком «Маю роботу» і позначкою «+1» на столі в офісі">
+          </figure>
         </div>
       </div>
     </section>
@@ -294,7 +421,7 @@
     <!-- 7.3 Повна безкоштовність -->
     <section class="section section--tint" id="free" aria-labelledby="freeTitle">
       <div class="wrap">
-        <h2 class="section__title" id="freeTitle">Ні копійки. Ні вам, ні роботодавцю</h2>
+        <h2 class="section__title" id="freeTitle">Жодних платних послуг. Ні вам, ні роботодавцю</h2>
         <p class="info-lead">Ми вважаємо, що знайти роботу — це базова потреба, а не платна послуга. Тому на «Маю роботу» немає тарифів, пробних періодів і «преміуму». Усі мають однакові можливості, а місце у видачі не продається.</p>
         <!-- TODO: коли буде вирішено, як утримується сервіс (гранти / донати / партнери), додати сюди чесний абзац «Як ми існуємо» — див. MAU-ROBOTY.md → Відкриті питання -->
         <div class="free">
@@ -421,22 +548,8 @@
       </div>
     </section>
 
-    <!-- 7.6 Безпека: червоні прапорці -->
-    <section class="section" id="safety" aria-labelledby="safetyTitle">
-      <div class="wrap">
-        <h2 class="section__title" id="safetyTitle">Коли варто насторожитися</h2>
-        <p class="info-lead">Навіть серед перевірених компаній може трапитися шахрай. Ось чотири ознаки, після яких краще зупинитися і натиснути «Повідомити» на сторінці вакансії.</p>
-        <ul class="flags">
-          <li class="flag card"><span class="flag__icon" aria-hidden="true">₴</span><h3>Просять гроші</h3><p>За навчання, форму, медогляд чи «бронювання місця». Чесний роботодавець ніколи не бере плату за працевлаштування.</p></li>
-          <li class="flag card"><span class="flag__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></span><h3>Питають дані картки</h3><p>Номер картки, CVV, код з SMS чи пароль від банку для «нарахування зарплати» не потрібні ніколи.</p></li>
-          <li class="flag card"><span class="flag__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M17 7H9.5a3 3 0 000 6h5a3 3 0 010 6H6"/></svg></span><h3>Занадто добре</h3><p>Зарплата втричі вища за ринок без досвіду й вимог — найчастіша приманка. Подивіться на Кредит довіри компанії.</p></li>
-          <li class="flag card"><span class="flag__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg></span><h3>Тягнуть в інший чат</h3><p>Одразу просять перейти в незнайомий месенджер чи бот до будь-якої розмови про роботу.</p></li>
-        </ul>
-      </div>
-    </section>
-
     <!-- 7.7 Питання. Тексти перших шести збігаються з FAQPage у <head> — змінювати разом -->
-    <section class="section section--tint" id="faq" aria-labelledby="faqTitle">
+    <section class="section" id="faq" aria-labelledby="faqTitle">
       <div class="wrap wrap--narrow">
         <h2 class="section__title" id="faqTitle">Часті питання</h2>
         <div class="faq">
@@ -477,7 +590,7 @@
     </section>
 
     <!-- 7.8 SEO-текст і перелінковка: міста й професії ведуть у пошук з уже заповненими полями (?q= / ?city=) -->
-    <section class="section seo" id="jobs" aria-labelledby="seoTitle">
+    <section class="section section--tint seo" id="jobs" aria-labelledby="seoTitle">
       <div class="wrap">
         <h2 class="seo__title" id="seoTitle">Робота в Україні: свіжі вакансії від перевірених роботодавців</h2>
         <div class="seo__text">
@@ -536,6 +649,39 @@
         </div>
       </div>
     </section>
+
+    <!-- 7.9 Для розробників (відкритий код) -->
+    <!-- TODO: коли буде адреса репозиторію — додати кнопку «Код на GitHub» і перевести посилання на файли в репозиторії (див. MAU-ROBOTY.md → Відкриті питання) -->
+    <section class="dev" id="developers" aria-labelledby="devTitle">
+      <div class="wrap dev__inner">
+        <div class="dev__head">
+          <h2 class="dev__title" id="devTitle">Для <span class="dev__brace">{розробників}</span></h2>
+          <p class="dev__lead">Код «Маю роботу» відкритий. Перевірте, як влаштована видача, знайдіть помилку або допоможіть зробити сервіс кращим.</p>
+        </div>
+        <ul class="dev__grid">
+          <li><a class="dev__tile" style="--c: var(--c5)" href="/LICENSE">
+            <span class="dev__tag">Ліцензія</span>
+            <strong>Відкритий код назавжди</strong>
+            <span>AGPL-3.0: хто запускає змінену копію сайту, теж мусить відкрити свій код.</span>
+          </a></li>
+          <li><a class="dev__tile" style="--c: var(--c2)" href="/CONTRIBUTING.md">
+            <span class="dev__tag">Внесок</span>
+            <strong>Як долучитися</strong>
+            <span>Без CLA: достатньо підписати коміт за правилами DCO, права на код лишаються у вас.</span>
+          </a></li>
+          <li><a class="dev__tile" style="--c: var(--c6)" href="/js/random.js">
+            <span class="dev__tag">Алгоритм</span>
+            <strong>Чесний рандом</strong>
+            <span>Вакансії навмання обираються рівноймовірно, без ваг і без «пріоритетних» компаній.</span>
+          </a></li>
+          <li><a class="dev__tile" style="--c: var(--c1)" href="/SECURITY.md">
+            <span class="dev__tag">Безпека</span>
+            <strong>Знайшли вразливість?</strong>
+            <span>Напишіть нам приватно, а не в публічне обговорення. Відповімо й подякуємо.</span>
+          </a></li>
+        </ul>
+      </div>
+    </section>
   </main>
 
   <!-- 6. Підвал -->
@@ -544,7 +690,7 @@
       <div class="footer__cols">
         <div class="footer__brand">
           <a class="logo" href="/" aria-label="Маю роботу, на головну">
-            <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 2288 1603" width="40" height="28" fill="currentColor" focusable="false"><path d="M2252.74 949.829L2129.69 319.259C2116.46 251.449 2085.64 190.089 2043.44 137.549L2001.41 93.6294C1922.69 23.5794 1820.99 -10.3506 1714.97 3.29944C1636.94 13.3394 1562.66 42.7594 1500.12 91.9594L912.811 554.089L845.491 604.239C794.861 641.959 706.331 668.329 643.471 649.649C601.561 637.189 566.581 611.659 539.371 577.349C464.951 483.489 408.52 334.829 453.38 222.079C475.21 167.209 527.221 136.129 586.331 142.929C649.021 150.129 702.331 184.889 752.621 222.729L981.34 395.349L1087.01 309.769L830.681 116.019C771.031 69.7294 707.331 35.0594 634.701 14.8394C528.251 -14.8006 416.26 -0.470554 324.98 61.7194C290.84 84.9794 261.781 111.099 236.471 143.999C194.701 198.279 165.881 260.269 152.701 328.749L14.8305 1045.06C6.09054 1090.45 -0.829459 1132.16 0.0805405 1178.05C2.09054 1279.1 38.7503 1372.47 103.36 1448.84L146.07 1491.82C296.43 1622.59 511.991 1634.3 688.761 1546.03C736.191 1522.35 777.191 1493.59 819.041 1461.63L905.15 1395.88L1221.09 1153.82L1400.02 1017.06C1433.92 991.149 1468.52 970.179 1508.7 955.419C1603.27 920.679 1691.75 948.2 1752.72 1027.4C1796.16 1083.82 1827.2 1146.58 1845.11 1215.62C1861.86 1280.22 1865.67 1364.47 1822.28 1413.79C1760.59 1483.9 1653.07 1433.5 1581.58 1384.13L1310.5 1182.79L1204.47 1266.98L1507.4 1492.99C1643.03 1587.7 1801.1 1629.34 1962.16 1585.2C2033.46 1565.66 2096.51 1529.99 2150.26 1480.23C2254.06 1384.13 2307.59 1233.88 2280.95 1095.89L2252.75 949.839L2252.74 949.829ZM1958.85 1443.09C2009.61 1317.73 1980.44 1178.22 1922.05 1060.02C1892.61 1000.25 1857.85 946.419 1811.52 899.129C1796.23 883.709 1773.76 863.929 1743.37 845.809C1729.42 837.489 1704.47 822.839 1668.89 812.709C1618.68 798.419 1575.53 801.189 1552.3 804.249C1508.59 809.999 1478.08 824.329 1438.85 842.749C1407.45 857.489 1382.54 872.529 1365.1 883.969L1269.62 953.379L702.09 1384.87C676.02 1404.69 649.051 1418.76 619.911 1432.85C488.521 1496.41 320.01 1483.25 217.67 1378.54C151.02 1310.34 117.471 1213.55 135.551 1117.94L218.29 680.329L278.491 365.409C284.981 331.439 294.961 300.959 311.011 270.899C308.581 320.239 312.901 359.939 317.081 386.329C317.081 386.329 345.981 568.749 495.621 724.679C503.901 733.299 512.38 741.009 512.38 741.009C512.38 741.009 533.341 760.039 553.491 772.869C588.951 795.459 642.93 797.349 661.82 798.009C685.68 798.849 734.641 798.309 793.351 779.129C852.771 759.709 897.141 729.609 926.791 704.849L981.15 664.379L1043.02 615.399L1290.58 421.519L1565.28 207.479C1633.9 154.009 1720.48 118.059 1806.35 137.619C1910.7 161.389 1984.42 252.639 2004.3 355.869L2059.91 644.549L2151.99 1127.83C2178.2 1265.39 2089.99 1399.49 1958.86 1443.1L1958.85 1443.09Z"/><path d="M1731.45 643.259C1813.54 643.259 1880.09 576.711 1880.09 494.62C1880.09 412.528 1813.54 345.979 1731.45 345.979C1649.36 345.979 1582.81 412.528 1582.81 494.62C1582.81 576.711 1649.36 643.259 1731.45 643.259Z"/></svg></span>
             <span class="logo__text">Маю роботу</span>
           </a>
           <p>Безкоштовний пошук роботи та працівників в Україні. Перевірені компанії, чесний Кредит довіри, відкритий код.</p>
@@ -555,7 +701,6 @@
             <li><a href="#search">Пошук вакансій</a></li>
             <li><a href="top.html">Топ вакансій</a></li>
             <li><a href="register.html">Створити анкету</a></li>
-            <li><a href="#safety">Як не потрапити на шахраїв</a></li>
           </ul>
         </nav>
         <nav aria-labelledby="fEmployer">
@@ -575,6 +720,7 @@
             <li><a href="help.html">Допомога</a></li>
             <li><a href="privacy.html">Конфіденційність</a></li>
             <li><a href="terms.html">Умови користування</a></li>
+            <li><a href="#developers">Розробникам</a></li>
           </ul>
         </nav>
       </div>
@@ -590,9 +736,6 @@
   <script src="js/professions.js"></script>
   <script src="js/vacancies-demo.js"></script>
   <script src="js/random.js"></script>
-  <script src="js/hero.js"></script>
-  <script src="js/ticker.js"></script>
-  <script src="js/rotator.js"></script>
   <script src="js/main.js"></script>
   <script src="js/prefill.js"></script>
 </body>

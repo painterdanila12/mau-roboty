@@ -40,7 +40,34 @@
 .fact span { font-size: 1rem; opacity: .85; }
 
 /* --- 7.2 Принцип роботи --- */
-.duo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
+/* Картки показуються по одній, між ними — перемикач «Для тих, хто: …» (рішення власника 2026-12-21) */
+.duo { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--s4); }
+.duo__col { grid-column: 1; grid-row: 1; }
+/* Фото праворуч: висотою з картку, обрізається по центру */
+.duo__photo { grid-column: 2; grid-row: 1; margin: 0; min-height: 360px; border-radius: var(--r-card); overflow: hidden; }
+.duo__photo[hidden] { display: none; }
+.duo__photo:not([hidden]) { animation: duo-in 260ms var(--ease); }
+@media (prefers-reduced-motion: reduce) { .duo__photo:not([hidden]) { animation: none; } }
+.duo__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.duo__col[hidden] { display: none; }
+.duo__col:not([hidden]) { animation: duo-in 260ms var(--ease); }
+@keyframes duo-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .duo__col:not([hidden]) { animation: none; } }
+.duo-switch { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); margin: calc(var(--s5) * -1 + var(--s3)) 0 var(--s4); }
+.duo-switch__label { font-weight: 600; color: var(--text-2); }
+/* Перемикач як у головному блоці (градієнтна рамка, відступ повзунка однаковий з усіх боків).
+   Текст не дрібніший за підпис «Для тих, хто:» (18 px), решта збільшена в тій самій пропорції ×1,125:
+   ширина 420 → 472, висота кнопки 44 → 50, відступ 6, скруглення 14/8 (рішення власника 2026-12-21) */
+.segmented--sm { width: min(472px, 100%); padding: 6px; border-radius: 14px; box-shadow: none; }
+.segmented--sm::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: linear-gradient(100deg, var(--c5), var(--c3));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.segmented--sm .segmented__item { min-height: 50px; padding: 0 var(--s3); font-size: 1.125rem; border-radius: 8px; }
+.segmented--sm .segmented__thumb { top: 6px; bottom: 6px; left: 6px; width: calc(50% - 6px); border-radius: 8px; }
+.duo-switch__label { font-size: 1.125rem; }
 .duo__col { padding: var(--s5); }
 .duo__title { display: flex; align-items: center; gap: var(--s2); font-size: 1.375rem; font-weight: 700; margin-bottom: var(--s4); }
 .flow { counter-reset: flow; display: grid; gap: var(--s3); }
@@ -149,17 +176,6 @@
 .rules li { color: var(--text-2); }
 .rules strong { color: var(--text); }
 
-/* --- 7.6 Безпека --- */
-.flags { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s3); }
-.flag { padding: var(--s4); display: flex; flex-direction: column; gap: var(--s1); }
-.flag__icon {
-  display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: var(--s1); border-radius: 14px;
-  background: var(--danger-soft); color: var(--danger); font-weight: 800; font-size: 1.375rem;
-}
-.flag__icon svg { width: 24px; height: 24px; }
-.flag h3 { font-size: 1.1875rem; font-weight: 700; }
-.flag p { color: var(--text-2); font-size: 1rem; }
-
 /* --- 7.7 Питання --- */
 .faq { display: grid; gap: var(--s2); }
 .faq__item { border-radius: var(--r-inner); }
@@ -200,19 +216,30 @@
 
 /* --- Адаптив --- */
 @media (max-width: 980px) {
-  .facts, .checks, .flags, .levels { grid-template-columns: 1fr 1fr; }
+  .facts, .checks, .levels { grid-template-columns: 1fr 1fr; }
   .trust { grid-template-columns: 1fr; }
   .trust-card { max-width: 460px; width: 100%; margin-inline: auto; }
   .footer__cols { grid-template-columns: 1fr 1fr; }
   .footer__brand { grid-column: 1 / -1; }
 }
 @media (max-width: 760px) {
-  .duo, .free, .rules { grid-template-columns: 1fr; }
+  .free, .rules { grid-template-columns: 1fr; }
   .seo__links { grid-template-columns: 1fr 1fr; }
   .info-lead { text-align: left; }
 }
 @media (max-width: 520px) {
-  .facts, .checks, .flags, .levels { grid-template-columns: 1fr; }
+  .facts, .checks, .levels { grid-template-columns: 1fr; }
   .duo__col, .free__col { padding: var(--s4); }
   .seo__links, .footer__cols { grid-template-columns: 1fr; }
+}
+
+/* Телефон: текст перемикача лишається 18 px, лише бічні відступи кнопок менші, щоб «Шукає робітника» вміщалося */
+@media (max-width: 520px) {
+  .segmented--sm .segmented__item { padding: 0 var(--s1); }
+}
+
+/* Вузький екран: фото під карткою, ширше ніж вище */
+@media (max-width: 900px) {
+  .duo { grid-template-columns: 1fr; }
+  .duo__photo { grid-column: 1; grid-row: 2; min-height: 0; aspect-ratio: 4 / 3; }
 }

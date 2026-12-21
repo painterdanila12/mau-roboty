@@ -56,7 +56,7 @@
 
   /* ---------- Переклад сторінки ---------- */
   const ATTRS = ['placeholder', 'title', 'aria-label', 'alt', 'content',
-    'data-text-seeker', 'data-text-employer', 'data-ph-seeker', 'data-ph-employer'];
+    'data-text-seeker', 'data-text-employer', 'data-ph-seeker', 'data-ph-employer', 'data-rot'];
   const SKIP = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, CODE: 1 };
   let ready = false;
 
