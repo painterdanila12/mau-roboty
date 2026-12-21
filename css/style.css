@@ -251,7 +251,9 @@ svg { stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round
   background:
     linear-gradient(90deg, rgba(14,16,34,.92) 0%, rgba(14,16,34,.6) 45%, rgba(14,16,34,0) 72%),
     #0e1022 url("../img/hero-cards.jpg") right center / cover no-repeat;
-  position: relative; isolation: isolate;
+  /* z-index: 9 — прикріплений пошук (.search.is-docked) живе всередині цього шару, тож увесь шар має бути
+     над наступними секціями, інакше їхні перемикачі (.segmented) лізуть поверх рядка пошуку. Шапка (10) — вище. */
+  position: relative; isolation: isolate; z-index: 9;
 }
 /* Другий фон — img/hero-materials.jpg, для ролі «Шукаю працівника»: шар поверх першого, плавно проявляється (js/main.js ставить .is-employer) */
 .hero::before {

@@ -71,18 +71,14 @@
   .hero .hero__title { margin-top: var(--s4); }
 }
 
-/* ---------- Підвал: великий знак на всю ширину, ледь помітний, «тоне» донизу ---------- */
-.footer--big { overflow: hidden; }
-.footer--big .wrap { container-type: inline-size; }
-.footer__mark {
-  margin: var(--s5) 0 calc(-0.2em);
-  font-size: 17vw; font-size: 19.5cqi;
-  font-family: var(--font-display); font-weight: 800; letter-spacing: -0.065em; line-height: .8; text-align: center; white-space: nowrap;
-  color: transparent;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--text) 10%, transparent) 20%, transparent 95%);
-  -webkit-background-clip: text; background-clip: text;
-  user-select: none; pointer-events: none;
+/* ---------- Підвал: напис-побажання замість великого знака ---------- */
+.footer__motto {
+  margin: var(--s6) 0 var(--s5); text-align: center; text-wrap: balance;
+  font-family: var(--font-display); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;
+  font-size: clamp(1.5rem, 4vw, 3rem); color: var(--text-2);
 }
+/* емодзі: на Apple — фірмові, на інших системах — їхні власні */
+.emoji { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; letter-spacing: 0; white-space: nowrap; }
 
 /* ---------- Рандомайзер: «колода» (js/random.js тасує картки через Web Animations) ---------- */
 .random__list { position: relative; }
@@ -166,7 +162,14 @@
   font-size: clamp(2.5rem, 5.4vw, 4.5rem); line-height: 1; letter-spacing: -0.045em;
 }
 .dev__brace { white-space: nowrap; }
+.dev__b { color: #c5f26a; } /* салатові дужки */
 .dev__lead { margin: var(--s4) 0 0; max-width: 34ch; color: #b4b4b8; font-size: 1.125rem; }
+.dev__links { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s5); }
+.dev__btn { background: transparent; color: #ffffff; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .28); }
+.dev__btn:hover { box-shadow: inset 0 0 0 1.5px #ffffff; }
+.dev__btn--main { background: #c5f26a; color: #19191c; box-shadow: none; }   /* у колір дужок */
+.dev__btn--main:hover { background: #d6f78f; box-shadow: none; }
+.dev__btn:focus-visible { outline: 3px solid #c5f26a; outline-offset: 3px; }
 .dev__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
 .dev__grid li { display: flex; }
 .dev__tile {

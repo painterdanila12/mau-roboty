@@ -650,38 +650,7 @@
       </div>
     </section>
 
-    <!-- 7.9 Для розробників (відкритий код) -->
-    <!-- TODO: коли буде адреса репозиторію — додати кнопку «Код на GitHub» і перевести посилання на файли в репозиторії (див. MAU-ROBOTY.md → Відкриті питання) -->
-    <section class="dev" id="developers" aria-labelledby="devTitle">
-      <div class="wrap dev__inner">
-        <div class="dev__head">
-          <h2 class="dev__title" id="devTitle">Для <span class="dev__brace">{розробників}</span></h2>
-          <p class="dev__lead">Код «Маю роботу» відкритий. Перевірте, як влаштована видача, знайдіть помилку або допоможіть зробити сервіс кращим.</p>
-        </div>
-        <ul class="dev__grid">
-          <li><a class="dev__tile" style="--c: var(--c5)" href="/LICENSE">
-            <span class="dev__tag">Ліцензія</span>
-            <strong>Відкритий код назавжди</strong>
-            <span>AGPL-3.0: хто запускає змінену копію сайту, теж мусить відкрити свій код.</span>
-          </a></li>
-          <li><a class="dev__tile" style="--c: var(--c2)" href="/CONTRIBUTING.md">
-            <span class="dev__tag">Внесок</span>
-            <strong>Як долучитися</strong>
-            <span>Без CLA: достатньо підписати коміт за правилами DCO, права на код лишаються у вас.</span>
-          </a></li>
-          <li><a class="dev__tile" style="--c: var(--c6)" href="/js/random.js">
-            <span class="dev__tag">Алгоритм</span>
-            <strong>Чесний рандом</strong>
-            <span>Вакансії навмання обираються рівноймовірно, без ваг і без «пріоритетних» компаній.</span>
-          </a></li>
-          <li><a class="dev__tile" style="--c: var(--c1)" href="/SECURITY.md">
-            <span class="dev__tag">Безпека</span>
-            <strong>Знайшли вразливість?</strong>
-            <span>Напишіть нам приватно, а не в публічне обговорення. Відповімо й подякуємо.</span>
-          </a></li>
-        </ul>
-      </div>
-    </section>
+   
   </main>
 
   <!-- 6. Підвал -->
@@ -725,13 +694,49 @@
         </nav>
       </div>
       <div class="footer__row footer__bottom">
-        <span>© 2026 Маю роботу · Безкоштовно для всіх, назавжди · Відкритий код</span>
-        <span>Зроблено в Україні 💙💛</span>
+        <span>© <span data-year>2026</span> Маю роботу</span>
+        <span>Зроблено шаленими людьми, що стараються зробити абалдезно</span>
       </div>
-      <p class="footer__mark" aria-hidden="true" data-no-i18n>mauroboty</p>
+      <p class="footer__motto">Хай прибуде з вами безкоштовний софт <span class="emoji" data-no-i18n>🐈💋</span></p>
     </div>
   </footer>
-
+ <!-- 7.9 Для розробників (відкритий код) -->
+    <!-- TODO: коли буде адреса репозиторію — додати кнопку «Код на GitHub» і перевести посилання на файли в репозиторії (див. MAU-ROBOTY.md → Відкриті питання) -->
+    <section class="dev" id="developers" aria-labelledby="devTitle">
+      <div class="wrap dev__inner">
+        <div class="dev__head">
+          <h2 class="dev__title" id="devTitle">Для <span class="dev__brace"><span class="dev__b">{</span>розробників<span class="dev__b">}</span></span></h2>
+          <p class="dev__lead">Код «Маю роботу» відкритий. Перевірте, як влаштована видача, знайдіть помилку або допоможіть зробити сервіс кращим.</p>
+          <!-- TODO: вставити адреси GitHub і Telegram-бота -->
+          <div class="dev__links">
+            <a class="btn btn--lg dev__btn dev__btn--main" href="#" data-todo-link="github" rel="noopener">Код на GitHub</a>
+            <a class="btn btn--lg dev__btn" href="#" data-todo-link="telegram" rel="noopener">Бот у Telegram</a>
+          </div>
+        </div>
+        <ul class="dev__grid">
+          <li><a class="dev__tile" style="--c: var(--c5)" href="/LICENSE">
+            <span class="dev__tag">Ліцензія</span>
+            <strong>Відкритий код назавжди</strong>
+            <span>AGPL-3.0: хто запускає змінену копію сайту, теж мусить відкрити свій код.</span>
+          </a></li>
+          <li><a class="dev__tile" style="--c: var(--c2)" href="/CONTRIBUTING.md">
+            <span class="dev__tag">Внесок</span>
+            <strong>Як долучитися</strong>
+            <span>Без CLA: достатньо підписати коміт за правилами DCO, права на код лишаються у вас.</span>
+          </a></li>
+          <li><a class="dev__tile" style="--c: var(--c6)" href="/js/random.js">
+            <span class="dev__tag">Алгоритм</span>
+            <strong>Чесний рандом</strong>
+            <span>Вакансії навмання обираються рівноймовірно, без ваг і без «пріоритетних» компаній.</span>
+          </a></li>
+          <li><a class="dev__tile" style="--c: var(--c1)" href="/SECURITY.md">
+            <span class="dev__tag">Безпека</span>
+            <strong>Знайшли вразливість?</strong>
+            <span>Напишіть нам приватно, а не в публічне обговорення. Відповімо й подякуємо.</span>
+          </a></li>
+        </ul>
+      </div>
+    </section>
   <script src="js/common.js"></script>
   <script src="js/professions.js"></script>
   <script src="js/vacancies-demo.js"></script>

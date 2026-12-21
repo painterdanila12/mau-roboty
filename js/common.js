@@ -67,3 +67,7 @@ window.MR = (function () {
 
   return { store, account, formatSize, t, locale };
 })();
+
+// Поточний рік у підвалі: © <span data-year>2026</span> — у HTML лишається запасна цифра на випадок, якщо JS не завантажиться.
+// Рік винесено в окремий тег, щоб переклад (js/i18n.js шукає точний рядок) не залежав від року.
+document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
