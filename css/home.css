@@ -127,19 +127,22 @@
 .promo__hint[hidden] { display: none; }
 .promo__art { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .promo__fan {
-  position: absolute; right: 0; bottom: 0; height: 100%; width: 54%;   /* вужче за картку — віяло тулиться до правого нижнього кута (xMaxYMax) й не лізе на текст */
-  overflow: visible; stroke: none;
+  position: absolute; right: 0; bottom: 0; width: 54%; aspect-ratio: 800 / 560;   /* вужче за картку — віяло тулиться до правого нижнього кута й не лізе на текст */
 }
+.promo__defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+/* Кожна тека — окремий <svg> (tools/promo-folders.py): місце й точка обертання задані в style у % від коробки 800×560 */
+.promo__tile { position: absolute; overflow: visible; stroke: none; }
 /* Плитки як справжній картон: зерно, м'які плями, короткі волокна й крапинки (фільтр promoPaperN, свій для кожної) м'яко накладається на колір; плюс перепад тону ~3 % (promoTone) */
 .promo__paper { mix-blend-mode: soft-light; opacity: .7; }
-/* Розкриття віяла (js/main.js ставить .promo--wait, потім .is-in) */
+/* Розкриття віяла (js/main.js ставить .promo--wait, потім .is-in).
+   Крутиться вся тека як готовий шар (лише transform) — фільтри паперу й тіні малюються один раз, на телефоні не лагає.
+   Не анімувати тут нічого всередині SVG (opacity, fill тощо): це змусить перемальовувати фільтри на кожному кадрі. */
 .promo__tile {
-  transform: translate(90px, 500px) rotate(var(--a));
+  transform: rotate(var(--a));
   transition: transform 1100ms var(--spring) calc((4 - var(--i)) * 70ms);
 }
-.promo__logo { transition: opacity 500ms var(--ease) calc(500ms + (4 - var(--i)) * 70ms); }
-.promo--wait:not(.is-in) .promo__tile { transform: translate(90px, 500px) rotate(-30deg); }
-.promo--wait:not(.is-in) .promo__logo { opacity: 0; }
+.promo--wait .promo__tile { will-change: transform; }
+.promo--wait:not(.is-in) .promo__tile { transform: rotate(-30deg); }
 
 @media (max-width: 1100px) {
   .promo { flex-direction: column; align-items: stretch; min-height: 0; }
@@ -148,7 +151,7 @@
     position: relative; inset: auto; display: flex; justify-content: flex-end;
     -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%); mask-image: linear-gradient(to bottom, transparent, #000 30%);
   }
-  .promo__fan { position: relative; height: auto; width: min(92%, 520px); aspect-ratio: 800 / 560; }
+  .promo__fan { position: relative; right: auto; bottom: auto; width: min(92%, 520px); }
 }
 
 /* ---------- Для {розробників}: темна смуга внизу головної, темна в обох темах ---------- */
@@ -198,7 +201,7 @@
 /* ---------- Без руху ---------- */
 @media (prefers-reduced-motion: reduce) {
   .rot { transition: none !important; }
-  .promo__tile, .promo__logo { transition: none !important; }
+  .promo__tile { transition: none !important; }
   .dev__tile { transition: none !important; }
   .promo__hint { animation: none !important; }
   .dev__tile:hover { transform: none; }

@@ -1,6 +1,11 @@
 # -*- coding: utf-8 -*-
 """Fan of square folders (one quiet sheet inside) for the .promo banner of Mau Roboty.
-Local tile space: x 0..s, y -s..0 (bottom-left corner on the pivot)."""
+Local tile space: x 0..s, y -s..0 (bottom-left corner on the pivot).
+
+Output: <div class="promo__fan"> with one shared <svg> of defs and a separate small <svg> per folder.
+Each folder is its own HTML element, turned by CSS (transform-origin = the pivot), so the browser
+paints the heavy paper filters once and the opening animation only rotates ready layers (smooth on phones).
+Box: 800x560 (aspect-ratio in css/home.css); positions in % of the box."""
 import math, sys
 
 W, H = 800, 560
@@ -33,7 +38,8 @@ def mix(c1, c2, t):
 
 def f1(v): return f"{v:.1f}"
 
-out = [f'<svg class="promo__fan" viewBox="0 0 {W} {H}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">', '  <defs>',
+M = 48                      # layer margin around a folder: room for its drop shadow
+out = ['<div class="promo__fan" aria-hidden="true">', '<svg class="promo__defs" width="0" height="0" focusable="false">', '  <defs>',
        '    <filter id="promoShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="-6" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".32"/></filter>',
        '    <filter id="promoInner" x="-5%" y="-30%" width="110%" height="160%"><feDropShadow dx="0" dy="-3" stdDeviation="4" flood-color="#000" flood-opacity=".22"/></filter>']
 for i in range(N):
@@ -52,6 +58,7 @@ for i, (c1, c2) in enumerate(ICON_GRAD):
     out.append(f'    <linearGradient id="promoIcon{i}" gradientUnits="userSpaceOnUse" x1="2" y1="3" x2="22" y2="21"><stop offset="0" stop-color="{c1}"/><stop offset="1" stop-color="{c2}"/></linearGradient>')
 out.append('    <linearGradient id="promoTone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".09"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".07"/></linearGradient>')
 out.append('  </defs>')
+out.append('</svg>')
 
 for i in range(N):
     s = SIZES[i]
@@ -69,7 +76,11 @@ for i in range(N):
               f"C{f1(tw - 0.02 * s)} {f1(tt)} {f1(tw - 0.01 * s)} {f1(bt)} {f1(tw + 0.04 * s)} {f1(bt)}"
               f"H{f1(s - r)}Q{f1(s)} {f1(bt)} {f1(s)} {f1(bt + r)}V{f1(-r)}Q{f1(s)} 0 {f1(s - r)} 0H{f1(r)}Q0 0 0 {f1(-r)}Z")
     front_d = f'x="0" y="{f1(ft)}" width="{f1(s)}" height="{f1(-ft)}" rx="{f1(r)}"'
-    g = [f'  <g class="promo__tile" style="--a:{a:.1f}deg;--i:{i}" transform="translate({PX} {PY}) rotate({a:.1f})">',
+    L = s + 2 * M
+    pos = (f"left:{(PX - M) / W * 100:.3f}%;top:{(PY - s - M) / H * 100:.3f}%;width:{L / W * 100:.3f}%;height:{L / H * 100:.3f}%;"
+           f"transform-origin:{M / L * 100:.3f}% {(s + M) / L * 100:.3f}%")
+    g = [f'<svg class="promo__tile" style="--a:{a:.1f}deg;--i:{i};{pos}" viewBox="{-M} {-s - M} {L} {L}" focusable="false">',
+         '  <g>',
          f'    <g filter="url(#promoShadow)">',
          f'      <path d="{back_d}" fill="{back}"/>',
          f'      <path class="promo__paper" d="{back_d}" fill="#808080" filter="url(#promoPaper{i})"/>']
@@ -89,7 +100,7 @@ for i in range(N):
     g += [f'    <g class="promo__logo" transform="translate({f1(bx)} {f1(by)})">',
           f'      <rect width="{f1(B)}" height="{f1(B)}" rx="{f1(B * 0.26)}" fill="#fff"/>',
           f'      <g transform="translate({f1(B * 0.14)} {f1(B * 0.14)}) scale({k:.3f})" fill="none" stroke="url(#promoIcon{i})" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{ICONS[ORDER[i]]}</g>',
-          '    </g>', '  </g>']
+          '    </g>', '  </g>', '</svg>']
     out += g
-out.append('</svg>')
+out.append('</div>')
 print("\n".join(out))
