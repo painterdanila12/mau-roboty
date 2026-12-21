@@ -191,3 +191,73 @@ fieldset.field legend { font-size: .9375rem; font-weight: 600; margin: 0 0 6px 4
   .photo-row { flex-direction: column; align-items: flex-start; }
   .empty-state { flex-direction: column; align-items: flex-start; }
 }
+
+/* ---------- Вхід і реєстрація: фото-фон і картка «рідке скло» (body.page-glass) ----------
+   Фото — у --glass-bg (свій кадр для кожної сторінки), поверх притемнення, тому сторінка завжди темна.
+   Скло: напівпрозора заливка + розмиття й насичення того, що позаду, світлий кант
+   зверху-зліва (відблиск) і тінь знизу; знак-логотип у правому верхньому куті. */
+.page-glass {
+  color-scheme: dark;
+  background: #0d0e12 var(--glass-bg) var(--glass-pos, 50% 50%) / cover no-repeat fixed;
+}
+.page-login    { --glass-bg: url(../img/login-bg.jpg);    --glass-pos: 62% 40%; } /* нічна вивіска */
+.page-register { --glass-bg: url(../img/register-bg.jpg); --glass-pos: 50% 45%; } /* графіті на бетоні */
+.page-glass::before { /* притемнення фото, щоб текст читався */
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(10,11,15,.55), rgba(10,11,15,.35) 45%, rgba(10,11,15,.7));
+}
+.page-glass .header { background: rgba(14,15,19,.35); border-bottom-color: rgba(255,255,255,.08); }
+.page-glass .auth { padding-top: clamp(var(--s5), 9vh, var(--s7)); }
+
+.page-glass .auth__card {
+  position: relative; isolation: isolate;
+  background: linear-gradient(155deg, rgba(255,255,255,.14), rgba(255,255,255,.04) 55%, rgba(255,255,255,.08));
+  -webkit-backdrop-filter: blur(22px) saturate(170%) brightness(.9);
+  backdrop-filter: blur(22px) saturate(170%) brightness(.9);
+  border-radius: 32px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.35),       /* відблиск по верхньому краю */
+    inset 1px 0 0 rgba(255,255,255,.12),
+    inset 0 -1px 0 rgba(255,255,255,.06),
+    0 30px 60px -30px rgba(0,0,0,.75);
+}
+.page-glass .auth__card::before { /* кант зі світлом: яскравий угорі-ліворуч, гасне донизу */
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(140deg, rgba(255,255,255,.55), rgba(255,255,255,.08) 35%, rgba(255,255,255,0) 60%, rgba(255,255,255,.22));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.page-glass .auth__card::after { /* знак у правому верхньому куті */
+  content: ""; position: absolute; top: var(--s5); right: var(--s5);
+  width: 52px; aspect-ratio: 2288 / 1603; pointer-events: none;
+  background: url(../img/logo-glass.svg) center / contain no-repeat; opacity: .92;
+}
+.page-glass .auth__title { padding-right: 68px; }
+
+/* Поля й кнопка на склі */
+.page-glass .field input {
+  background: rgba(0,0,0,.22); border-color: rgba(255,255,255,.16);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.page-glass .field input:hover { border-color: rgba(255,255,255,.32); }
+.page-glass .field input:focus { background: rgba(0,0,0,.3); }
+.page-glass .auth__lead, .page-glass .auth__alt, .page-glass .type-card__body small { color: rgba(255,255,255,.72); }
+/* Картки вибору типу акаунта (реєстрація) — теж скляні */
+.page-glass .type-card__body { background: rgba(0,0,0,.2); border-color: rgba(255,255,255,.16); }
+.page-glass .type-card:hover .type-card__body { border-color: rgba(255,255,255,.4); }
+.page-glass .type-card input:checked + .type-card__body { background: rgba(255,255,255,.1); }
+
+/* Без розмиття (старі браузери) — щільніша заливка, щоб текст не губився на фото */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .page-glass .auth__card { background: rgba(28,29,34,.88); }
+}
+/* «Зменшити прозорість» у системі — теж щільна заливка */
+@media (prefers-reduced-transparency: reduce) {
+  .page-glass .auth__card { background: rgba(28,29,34,.94); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (max-width: 600px) {
+  .page-glass { background-attachment: scroll; background-position: 66% 30%; }
+  .page-register { background-position: 50% 40%; }
+  .page-glass .auth__card::after { top: var(--s4); right: var(--s3); width: 42px; }
+  .page-glass .auth__title { padding-right: 52px; }
+}
